@@ -1,11 +1,14 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
     "check": {
-      "inputs": ["src/**", "*.json"]
+      "dependsOn": ["transit"]
     },
     "lint": {
-      "inputs": ["src/**", "eslint.config.mjs"]
+      "dependsOn": ["transit"]
     },
     "test": {
       "cache": false
