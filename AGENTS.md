@@ -31,13 +31,18 @@ its own independently-versioned npm package.
 - **`base`** — the foundation: `eslint:recommended` + typescript-eslint
   **`strictTypeChecked`**. Strong typing is the point; `any` and weak types are
   treated as bugs.
-- **`nest`, `react`, `expo`** — self-contained stack presets. Each _already
+- **`nest`, `react`, `next`, `expo`** — self-contained stack presets. Each _already
   includes_ `base` (and `prettier`, plus `jest` for `nest`). A consumer picks
   exactly one — never tell them to compose `base` + a stack preset manually.
 - **`jest`, `prettier`** — composable add-ons, spread alongside a preset.
   `prettier` must always come **last** so it can disable conflicting stylistic
   rules.
-- Composition order is law: `base → stack rules → add-ons → prettier`.
+- Composition order is law: `base → stack rules → add-ons → untyped-files → prettier`.
+- `react-core.mjs` and `untyped-files.mjs` are **internal** building blocks, not
+  public subpaths. `react-core` holds the React rules shared by `react`, `next`
+  and `expo`. `untyped-files` lints JS files and root `*.config.ts` without type
+  information; each preset re-applies it after its own rules, because a later
+  block that re-enables a type-aware rule crashes on those files.
 - Every preset is ESM (`.mjs`) and starts with `// @ts-check`.
 
 ## Commands

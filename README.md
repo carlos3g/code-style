@@ -7,13 +7,13 @@ This repository documents the conventions I follow on personal and professional 
 The conventions below are published as composable `@carlos3g/*` config packages
 — install them instead of copy-pasting config between projects.
 
-| Package                                                       | What it gives you                                                                 |
-| ------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [`@carlos3g/eslint-config`](./packages/eslint-config)         | ESLint flat-config presets — `base`, `nest`, `react`, `expo`, `jest`, `prettier`. |
-| [`@carlos3g/prettier-config`](./packages/prettier-config)     | The shared Prettier config.                                                       |
-| [`@carlos3g/tsconfig`](./packages/tsconfig)                   | `tsconfig` bases — `node`, `nestjs`, `next`, `vite-react`, `react-native`.        |
-| [`@carlos3g/commitlint-config`](./packages/commitlint-config) | The shared commitlint (Conventional Commits) config.                              |
-| [`@carlos3g/create-config`](./packages/create-config)         | Scaffolds a new project onto all of the above in one command.                     |
+| Package                                                       | What it gives you                                                                         |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [`@carlos3g/eslint-config`](./packages/eslint-config)         | ESLint flat-config presets — `base`, `nest`, `react`, `next`, `expo`, `jest`, `prettier`. |
+| [`@carlos3g/prettier-config`](./packages/prettier-config)     | The shared Prettier config.                                                               |
+| [`@carlos3g/tsconfig`](./packages/tsconfig)                   | `tsconfig` bases — `node`, `nestjs`, `next`, `vite-react`, `react-native`.                |
+| [`@carlos3g/commitlint-config`](./packages/commitlint-config) | The shared commitlint (Conventional Commits) config.                                      |
+| [`@carlos3g/create-config`](./packages/create-config)         | Scaffolds a new project onto all of the above in one command.                             |
 
 The fastest way to apply this style to a project is the scaffolder — it writes
 every config file and wires `package.json`:
@@ -64,7 +64,7 @@ versioned together in this monorepo.
 - Git hooks: [husky](https://typicode.github.io/husky/)
   - `commit-msg`: commitlint
   - `pre-commit`: lint-staged
-  - `pre-push`: `style` (format + lint + typecheck) + `test` + `test:e2e`
+  - `pre-push`: `lint` + `typecheck` + `test` + `test:e2e` (the test scripts when present)
 
 ## Naming conventions
 
@@ -123,7 +123,7 @@ The patterns below are compiled, linted code in
 
 ```ts
 @Injectable()
-export class FavoriteQuoteUseCase implements UseCaseHandler {
+export class FavoriteQuoteUseCase implements UseCaseHandler<FavoriteQuoteInput> {
   public constructor(private readonly quoteRepository: QuoteRepositoryContract) {}
 
   public async handle(input: FavoriteQuoteInput): Promise<void> {
