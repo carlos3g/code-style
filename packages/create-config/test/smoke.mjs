@@ -46,14 +46,15 @@ const runCli = (dir, args) =>
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 
-// ── package.json declares a bin npm will not have to auto-correct ──
-// `npm create @carlos3g/config` runs this bin. npm rewrites a string `bin` on
-// publish (and warns it "was invalid and removed"), so keep the explicit form.
+// ── the bin `npm create @carlos3g/config` runs points at the CLI ──
+// Yarn keeps a lone bin as a string while npm rewrites it to an object on
+// publish, so accept either form and check what it resolves to.
 try {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.deepEqual(manifest.bin, { 'create-config': 'index.mjs' });
+  const bin = typeof manifest.bin === 'string' ? manifest.bin : manifest.bin?.['create-config'];
+  assert.equal(fileURLToPath(new URL(`../${String(bin)}`, import.meta.url)), cliPath, 'bin resolves to index.mjs');
   assert.ok(readFileSync(cliPath, 'utf8').startsWith('#!/usr/bin/env node'), 'bin has a node shebang');
-  pass('package.json declares the create-config bin');
+  pass('package.json bin points at the CLI');
 } catch (error) {
   fail(`bin: ${error.message}`);
 }

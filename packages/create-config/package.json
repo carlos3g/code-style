@@ -21,9 +21,7 @@
   "license": "MIT",
   "author": "carlos3g",
   "type": "module",
-  "bin": {
-    "create-config": "index.mjs"
-  },
+  "bin": "./index.mjs",
   "exports": {
     ".": "./index.mjs"
   },
