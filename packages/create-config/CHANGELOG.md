@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/carlos3g/code-style/compare/create-config-v0.1.0...create-config-v0.2.0) (2026-11-29)
+
+
+### Features
+
+* **create-config:** add next stack, pre-push hook and stack path aliases ([878df99](https://github.com/carlos3g/code-style/commit/878df998e0c75f43e5530cf5df6e03a99b834b2a))
+
 ## 0.1.0 (2026-05-21)
 
 

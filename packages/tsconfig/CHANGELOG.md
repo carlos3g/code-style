@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/carlos3g/code-style/compare/tsconfig-v0.1.0...tsconfig-v0.2.0) (2026-11-29)
+
+
+### Features
+
+* **tsconfig:** support typescript 6 and resolve nestjs with nodenext ([a969f92](https://github.com/carlos3g/code-style/commit/a969f92f64936284ba1f96307ec3ab5cc014ee3f))
+
 ## 0.1.0 (2026-05-21)
 
 

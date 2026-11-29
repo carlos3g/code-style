@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/carlos3g/code-style/compare/eslint-config-v0.2.1...eslint-config-v0.3.0) (2026-11-29)
+
+
+### Features
+
+* **eslint-config:** add next preset and move presets to defineConfig ([6f4a8b3](https://github.com/carlos3g/code-style/commit/6f4a8b35f0c27dc11d7bc3d02c0532af7162e101))
+
+
+### Bug Fixes
+
+* **eslint-config:** lint js files and root tool configs without type information ([6f4a8b3](https://github.com/carlos3g/code-style/commit/6f4a8b35f0c27dc11d7bc3d02c0532af7162e101))
+
 ## [0.2.1](https://github.com/carlos3g/code-style/compare/eslint-config-v0.2.0...eslint-config-v0.2.1) (2026-05-21)
 
 
