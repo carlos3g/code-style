@@ -1,8 +1,8 @@
 // @ts-check
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ESLint } from 'eslint';
 
@@ -22,7 +22,7 @@ import { ESLint } from 'eslint';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const srcDir = join(repoRoot, 'src');
-const presets = ['base', 'nest', 'expo', 'react', 'jest', 'prettier'];
+const presets = ['base', 'nest', 'expo', 'react', 'next', 'jest', 'prettier'];
 
 let failures = 0;
 const fail = (message) => {
@@ -96,6 +96,22 @@ const suites = [
         code: 'const wired = (_t: unknown, _c: unknown): void => {};\n\n@wired\nexport class AppModule {}\n',
         unwanted: ['@typescript-eslint/no-extraneous-class'],
       },
+      {
+        file: 'naming.ts',
+        code: "export const snake_case = 1;\nexport const headers = { 'Content-Type': 'application/json' };\n",
+        wants: ['@typescript-eslint/naming-convention'],
+      },
+      {
+        // Only `snake_case` may fire above — a quoted protocol key must not.
+        file: 'quoted-keys.ts',
+        code: "export const headers = { 'Content-Type': 'application/json' };\n",
+        unwanted: ['@typescript-eslint/naming-convention'],
+      },
+      {
+        file: 'flow.test.ts',
+        code: "xit('pending', () => {});\n",
+        wants: ['jest/no-disabled-tests'],
+      },
     ],
   },
   {
@@ -106,6 +122,23 @@ const suites = [
         file: 'widget.tsx',
         code: 'export function Widget() {\n  return <div  />;\n}\n',
         wants: ['react/function-component-definition', 'prettier/prettier'],
+      },
+    ],
+  },
+  {
+    preset: 'next',
+    settings: { react: { version: '18.0' } },
+    cases: [
+      {
+        file: 'avatar.tsx',
+        code: 'export const Avatar = () => <img src="/me.png" alt="me" />;\n',
+        wants: ['@next/next/no-img-element'],
+      },
+      {
+        // App Router pages must be default-exported functions.
+        file: 'app/page.tsx',
+        code: 'export default function Page() {\n  return <main />;\n}\n',
+        unwanted: ['react/function-component-definition'],
       },
     ],
   },
@@ -142,6 +175,8 @@ const tsconfig = JSON.stringify(
 
 const workDir = mkdtempSync(join(tmpdir(), 'eslint-config-smoke-'));
 writeFileSync(join(workDir, 'tsconfig.json'), tsconfig);
+// `@next/next/no-html-link-for-pages` warns on every run when no pages dir exists.
+mkdirSync(join(workDir, 'pages'));
 
 const originalCwd = process.cwd();
 // typescript-eslint resolves `tsconfigRootDir` from process.cwd(); the fixtures
@@ -158,6 +193,7 @@ try {
 
     for (const { file, code, wants = [], unwanted = [] } of cases) {
       const filePath = join(workDir, file);
+      mkdirSync(dirname(filePath), { recursive: true });
       writeFileSync(filePath, code);
 
       try {
@@ -181,6 +217,51 @@ try {
 } finally {
   process.chdir(originalCwd);
   rmSync(workDir, { recursive: true, force: true });
+}
+
+// ── Phase 3: a real project layout lints without parse errors ──
+// Scaffolded projects type-check only `src/` (`include: ['src']`), so root tool
+// configs like `eslint.config.mjs` and `vite.config.ts` sit outside every
+// tsconfig. The presets must lint them untyped instead of failing to parse.
+const projectDir = mkdtempSync(join(tmpdir(), 'eslint-config-project-'));
+mkdirSync(join(projectDir, 'src'));
+mkdirSync(join(projectDir, 'pages'));
+writeFileSync(
+  join(projectDir, 'tsconfig.json'),
+  JSON.stringify({ compilerOptions: { strict: true, jsx: 'react-jsx', skipLibCheck: true }, include: ['src'] })
+);
+const projectFiles = {
+  'eslint.config.mjs': "import config from './preset.mjs';\n\nexport default config;\n",
+  'vite.config.ts': 'export default { plugins: [] };\n',
+  'src/app.ts': 'export const app = 1;\n',
+};
+for (const [file, code] of Object.entries(projectFiles)) {
+  writeFileSync(join(projectDir, file), code);
+}
+
+process.chdir(projectDir);
+try {
+  for (const preset of ['base', 'nest', 'react', 'next', 'expo']) {
+    const eslint = new ESLint({
+      cwd: projectDir,
+      overrideConfigFile: join(srcDir, `${preset}.mjs`),
+      overrideConfig: [{ settings: { react: { version: '18.0' }, jest: { version: 29 } } }],
+    });
+    const results = await eslint.lintFiles(Object.keys(projectFiles).map((file) => join(projectDir, file)));
+    const fatal = results.flatMap((result) =>
+      result.messages.filter((message) => message.fatal).map((message) => `${result.filePath}: ${message.message}`)
+    );
+    if (fatal.length > 0) {
+      fail(`${preset} → project layout: parse errors:\n    ${fatal.join('\n    ')}`);
+    } else {
+      pass(`${preset} → project layout: root configs outside tsconfig lint cleanly`);
+    }
+  }
+} catch (error) {
+  fail(`project layout: preset crashed while linting: ${error.message}`);
+} finally {
+  process.chdir(originalCwd);
+  rmSync(projectDir, { recursive: true, force: true });
 }
 
 if (failures > 0) {

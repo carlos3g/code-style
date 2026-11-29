@@ -1,7 +1,7 @@
 {
   "name": "@carlos3g/eslint-config",
   "version": "0.2.1",
-  "description": "Shared ESLint flat-config presets for TypeScript, NestJS and Expo/React Native projects",
+  "description": "Shared ESLint flat-config presets for TypeScript, NestJS, React, Next.js and Expo/React Native projects",
   "keywords": [
     "eslint",
     "eslint-config",
@@ -10,7 +10,8 @@
     "nestjs",
     "expo",
     "react-native",
-    "react"
+    "react",
+    "nextjs"
   ],
   "homepage": "https://github.com/carlos3g/code-style/tree/main/packages/eslint-config#readme",
   "bugs": "https://github.com/carlos3g/code-style/issues",
@@ -28,6 +29,7 @@
     "./nest": "./src/nest.mjs",
     "./expo": "./src/expo.mjs",
     "./react": "./src/react.mjs",
+    "./next": "./src/next.mjs",
     "./jest": "./src/jest.mjs",
     "./prettier": "./src/prettier.mjs"
   },
@@ -42,6 +44,7 @@
   },
   "dependencies": {
     "@eslint/js": "^9.0.0",
+    "@next/eslint-plugin-next": "^16.4.6",
     "@tanstack/eslint-plugin-query": "^5.95.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jest": "^29.15.1",
@@ -50,16 +53,16 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-testing-library": "^7.16.2",
     "globals": "^17.4.0",
-    "typescript-eslint": "^8.57.2"
+    "typescript-eslint": "^8.59.0"
   },
   "devDependencies": {
-    "eslint": "^9.0.0",
+    "eslint": "^9.22.0",
     "prettier": "^3.8.1",
     "typescript": "^5.6.0"
   },
   "peerDependencies": {
-    "eslint": "^9.0.0",
-    "typescript": "^5.0.0"
+    "eslint": "^9.22.0",
+    "typescript": "^5.0.0 || ~6.0.0"
   },
   "peerDependenciesMeta": {
     "typescript": {

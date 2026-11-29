@@ -1,16 +1,17 @@
 // @ts-check
-import tseslint from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
 import base from './base.mjs';
 import jestPreset from './jest.mjs';
+import untypedFiles from './untyped-files.mjs';
 import prettierPreset from './prettier.mjs';
 
 /**
  * NestJS API preset. Self-contained — includes base, jest layer for spec files
  * and Prettier integration.
  */
-export default tseslint.config(
+export default defineConfig(
   { ignores: ['dist/**', 'node_modules/**', 'generated/**', 'eslint.config.mjs'] },
-  ...base,
+  base,
   {
     rules: {
       '@typescript-eslint/explicit-function-return-type': 'off',
@@ -26,9 +27,17 @@ export default tseslint.config(
           format: ['camelCase', 'PascalCase', 'UPPER_CASE'],
           leadingUnderscore: 'allowSingleOrDouble',
         },
+        {
+          // Keys that need quotes (`'Content-Type'`, `'x-api-key'`) are dictated by
+          // an external protocol, not chosen by us — they cannot follow our casing.
+          selector: ['objectLiteralProperty', 'typeProperty'],
+          modifiers: ['requiresQuotes'],
+          format: null,
+        },
       ],
     },
   },
-  ...jestPreset,
-  ...prettierPreset
+  jestPreset,
+  untypedFiles,
+  prettierPreset
 );
