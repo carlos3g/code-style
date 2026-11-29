@@ -29,11 +29,12 @@ That is the whole setup — no `.prettierrc` file needed.
 ## Extending it
 
 To add project-specific options or plugins, point `package.json` at a local
-file that spreads this config:
+file that spreads this config. The package is JSON, so an ES module must import
+it with the `type: 'json'` import attribute (Node ≥ 20.10):
 
 ```js
 // prettier.config.mjs
-import base from '@carlos3g/prettier-config';
+import base from '@carlos3g/prettier-config' with { type: 'json' };
 
 export default {
   ...base,

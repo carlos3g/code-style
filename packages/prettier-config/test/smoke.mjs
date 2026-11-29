@@ -1,6 +1,9 @@
 // @ts-check
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import prettier from 'prettier';
 
 /**
@@ -36,6 +39,33 @@ try {
   pass('prettier accepts the config and applies it');
 } catch (error) {
   fail(`prettier format: ${error.message}`);
+}
+
+// The README's "Extending it" example, verbatim: an ES module config that
+// imports this JSON package. Without the `type: 'json'` attribute Node refuses
+// the import, so the documented snippet must keep working as written.
+{
+  const dir = mkdtempSync(join(tmpdir(), 'prettier-config-smoke-'));
+  try {
+    mkdirSync(join(dir, 'node_modules/@carlos3g'), { recursive: true });
+    symlinkSync(
+      fileURLToPath(new URL('..', import.meta.url)),
+      join(dir, 'node_modules/@carlos3g/prettier-config'),
+      'dir'
+    );
+    writeFileSync(
+      join(dir, 'prettier.config.mjs'),
+      "import base from '@carlos3g/prettier-config' with { type: 'json' };\n\nexport default { ...base, semi: false };\n"
+    );
+    const resolved = await prettier.resolveConfig(join(dir, 'probe.js'), { config: join(dir, 'prettier.config.mjs') });
+    assert.equal(resolved?.singleQuote, true, 'base options come through');
+    assert.equal(resolved?.semi, false, 'local overrides apply');
+    pass('the README extending example resolves');
+  } catch (error) {
+    fail(`README extending example: ${error.message}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 if (failures > 0) {
