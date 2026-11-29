@@ -18,7 +18,12 @@ import { fileURLToPath } from 'node:url';
  */
 
 const require = createRequire(import.meta.url);
-const tscPath = require.resolve('typescript/bin/tsc');
+// Every variant must compile on each TypeScript major the peer range allows —
+// TS 6 turns options TS 5 merely deprecates (e.g. `moduleResolution: node`) into errors.
+const compilers = [
+  { label: 'TS 5', tscPath: require.resolve('typescript/bin/tsc') },
+  { label: 'TS 6', tscPath: require.resolve('typescript-6/bin/tsc') },
+];
 const pkgRoot = fileURLToPath(new URL('..', import.meta.url));
 
 const variants = ['base', 'node', 'nestjs', 'react-native', 'next', 'vite-react'];
@@ -31,7 +36,7 @@ const fail = (message) => {
 const pass = (message) => console.log(`✓ ${message}`);
 
 /** Run `tsc --noEmit` against a fixture that extends `configPath`. */
-const compile = (configPath, source) => {
+const compile = (tscPath, configPath, source) => {
   const dir = mkdtempSync(join(tmpdir(), 'tsconfig-smoke-'));
   try {
     writeFileSync(join(dir, 'probe.ts'), source);
@@ -64,16 +69,18 @@ for (const variant of variants) {
     continue;
   }
 
-  const result = compile(configPath, 'export const ok: number = 1;\n');
-  if (result.ok) {
-    pass(`${variant}.json compiles a clean fixture`);
-  } else {
-    fail(`${variant}.json failed to compile: ${result.output}`);
+  for (const { label, tscPath } of compilers) {
+    const result = compile(tscPath, configPath, 'export const ok: number = 1;\n');
+    if (result.ok) {
+      pass(`${variant}.json compiles a clean fixture (${label})`);
+    } else {
+      fail(`${variant}.json failed to compile on ${label}: ${result.output}`);
+    }
   }
 }
 
 // `strict` from base.json must reach a consumer: an implicit-any param must error.
-const probe = compile(join(pkgRoot, 'base.json'), 'export const identity = (value) => value;\n');
+const probe = compile(compilers[0].tscPath, join(pkgRoot, 'base.json'), 'export const identity = (value) => value;\n');
 if (!probe.ok && probe.output.includes('implicitly has an')) {
   pass('base.json enforces strict (implicit any rejected) through the extends chain');
 } else {

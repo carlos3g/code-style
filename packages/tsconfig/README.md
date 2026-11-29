@@ -26,7 +26,7 @@ Point your `tsconfig.json` at the variant that matches the stack:
 | ------------------- | -------------------------------------- | ------------------------------------------------------ |
 | `base.json`         | `@carlos3g/tsconfig/base.json`         | The strict core — every variant extends it.            |
 | `node.json`         | `@carlos3g/tsconfig/node.json`         | Plain Node services and libraries (`NodeNext`).        |
-| `nestjs.json`       | `@carlos3g/tsconfig/nestjs.json`       | NestJS APIs — CommonJS + decorator metadata.           |
+| `nestjs.json`       | `@carlos3g/tsconfig/nestjs.json`       | NestJS APIs — `nodenext` + decorator metadata.         |
 | `next.json`         | `@carlos3g/tsconfig/next.json`         | Next.js apps — bundler resolution + the `next` plugin. |
 | `vite-react.json`   | `@carlos3g/tsconfig/vite-react.json`   | Vite + React (web) apps.                               |
 | `react-native.json` | `@carlos3g/tsconfig/react-native.json` | Expo / React Native apps.                              |
@@ -34,7 +34,8 @@ Point your `tsconfig.json` at the variant that matches the stack:
 `base.json` enables `strict` plus `isolatedModules`, `esModuleInterop`,
 `forceConsistentCasingInFileNames`, `noFallthroughCasesInSwitch` and
 `moduleDetection: force`. It deliberately leaves `target`, `module` and `lib` to
-the stack variants. Unused-code checks are left to ESLint to avoid
+the stack variants. `nestjs.json` uses `nodenext` resolution, so it emits
+CommonJS unless your `package.json` sets `"type": "module"`. Unused-code checks are left to ESLint to avoid
 double-reporting.
 
 ## Expo
