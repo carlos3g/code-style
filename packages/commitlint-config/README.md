@@ -31,6 +31,18 @@ Re-exports [`@commitlint/config-conventional`](https://github.com/conventional-c
 The indirection exists so every project references one versioned source — and
 so project-wide rule tweaks happen here, once.
 
+What that **enforces** on every commit:
+
+- `type(scope): subject` with a type from `build`, `chore`, `ci`, `docs`,
+  `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`.
+- A lowercase subject — `Sentence case`, `Start Case`, `PascalCase` and
+  `UPPER CASE` subjects are rejected — with no trailing period.
+- Header and body lines of at most 100 characters.
+
+English and the imperative mood (`add`, not `added`) are part of the
+convention, but no lint rule can check them — they are on the author and the
+reviewer.
+
 ## License
 
 MIT © carlos3g
