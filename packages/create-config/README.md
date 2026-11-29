@@ -21,16 +21,20 @@ npm create @carlos3g/config -- --stack nest
 | ------- | ------------- | ------------------------------------------ |
 | `nest`  | `nest`        | `@carlos3g/tsconfig/nestjs.json`           |
 | `react` | `react`       | `@carlos3g/tsconfig/vite-react.json`       |
+| `next`  | `next`        | `@carlos3g/tsconfig/next.json`             |
 | `expo`  | `expo`        | `expo/tsconfig.base` + `react-native.json` |
 | `node`  | `base`        | `@carlos3g/tsconfig/node.json`             |
 
 ## What it does
 
 - Writes `eslint.config.mjs`, `tsconfig.json`, `.editorconfig`, `.nvmrc`,
-  `.commitlintrc.json`, `.lintstagedrc.json`, `.prettierignore` and the
-  `.husky/pre-commit` + `.husky/commit-msg` hooks.
-- Adds the `prettier` key and `lint` / `format` / `prepare` scripts to
-  `package.json` — without clobbering anything already there.
+  `.commitlintrc.json`, `.lintstagedrc.json`, `.prettierignore` and the husky
+  hooks: `pre-commit` (lint-staged), `commit-msg` (commitlint) and `pre-push`
+  (lint + typecheck + `test` / `test:e2e` when those scripts exist).
+- The `tsconfig.json` carries the stack's path aliases (`@app/*` + `@test/*` for
+  NestJS, `@/*` for frontends) and, for Expo and Next, their generated types.
+- Adds the `prettier` key and `lint` / `format` / `typecheck` / `prepare` scripts
+  to `package.json` — without clobbering anything already there.
 - Prints the exact dev-dependency install command for your package manager.
 
 Existing files are kept untouched unless you pass `--force`.
@@ -38,7 +42,7 @@ Existing files are kept untouched unless you pass `--force`.
 ## Options
 
 ```
--s, --stack <name>   Pick the stack without the prompt (nest|react|expo|node).
+-s, --stack <name>   Pick the stack without the prompt (nest|react|next|expo|node).
 -f, --force          Overwrite config files that already exist.
 -h, --help           Show help.
 ```

@@ -13,18 +13,57 @@ import { createInterface } from 'node:readline/promises';
  * once the consumer installs them.
  */
 
-/** @typedef {{ eslintPreset: string, tsconfigExtends: string | string[], label: string }} Stack */
+/** @typedef {{ eslintPreset: string, tsconfig: Record<string, unknown>, label: string }} Stack */
+
+/** `@/*` → `src/*`, the frontend alias from the code-style README. */
+const FRONTEND_PATHS = { '@/*': ['./src/*'] };
 
 /** @type {Record<string, Stack>} */
 const STACKS = {
-  nest: { eslintPreset: 'nest', tsconfigExtends: '@carlos3g/tsconfig/nestjs.json', label: 'NestJS API' },
-  react: { eslintPreset: 'react', tsconfigExtends: '@carlos3g/tsconfig/vite-react.json', label: 'React (web)' },
+  nest: {
+    eslintPreset: 'nest',
+    tsconfig: {
+      extends: '@carlos3g/tsconfig/nestjs.json',
+      compilerOptions: { outDir: 'dist', paths: { '@app/*': ['./src/*'], '@test/*': ['./test/*'] } },
+      include: ['src', 'test'],
+    },
+    label: 'NestJS API',
+  },
+  react: {
+    eslintPreset: 'react',
+    tsconfig: {
+      extends: '@carlos3g/tsconfig/vite-react.json',
+      compilerOptions: { paths: FRONTEND_PATHS },
+      include: ['src'],
+    },
+    label: 'React (web)',
+  },
+  next: {
+    eslintPreset: 'next',
+    tsconfig: {
+      extends: '@carlos3g/tsconfig/next.json',
+      compilerOptions: { paths: FRONTEND_PATHS },
+      // Next generates `next-env.d.ts` and route types under `.next/types`.
+      include: ['next-env.d.ts', '**/*.ts', '**/*.tsx', '.next/types/**/*.ts'],
+      exclude: ['node_modules'],
+    },
+    label: 'Next.js',
+  },
   expo: {
     eslintPreset: 'expo',
-    tsconfigExtends: ['expo/tsconfig.base', '@carlos3g/tsconfig/react-native.json'],
+    tsconfig: {
+      extends: ['expo/tsconfig.base', '@carlos3g/tsconfig/react-native.json'],
+      compilerOptions: { paths: FRONTEND_PATHS },
+      // Expo Router's typed routes live in `.expo/types` and `expo-env.d.ts`.
+      include: ['src', '.expo/types/**/*.ts', 'expo-env.d.ts'],
+    },
     label: 'Expo / React Native',
   },
-  node: { eslintPreset: 'base', tsconfigExtends: '@carlos3g/tsconfig/node.json', label: 'Plain Node / TypeScript' },
+  node: {
+    eslintPreset: 'base',
+    tsconfig: { extends: '@carlos3g/tsconfig/node.json', compilerOptions: { outDir: 'dist' }, include: ['src'] },
+    label: 'Plain Node / TypeScript',
+  },
 };
 
 const DEV_DEPENDENCIES = [
@@ -53,13 +92,16 @@ indent_style = space
 indent_size = 2
 `;
 
+/** Full gate before code leaves the machine; test suites run only if the project has them. */
+const PRE_PUSH = 'npm run lint && npm run typecheck && npm run --if-present test && npm run --if-present test:e2e\n';
+
 /** Build the file map (relative path → contents) for a stack. */
 function configFiles(/** @type {Stack} */ stack) {
   const json = (/** @type {unknown} */ value) => `${JSON.stringify(value, null, 2)}\n`;
 
   return {
     'eslint.config.mjs': `// @ts-check\nimport config from '@carlos3g/eslint-config/${stack.eslintPreset}';\n\nexport default config;\n`,
-    'tsconfig.json': json({ extends: stack.tsconfigExtends, include: ['src'] }),
+    'tsconfig.json': json(stack.tsconfig),
     '.editorconfig': EDITORCONFIG,
     '.nvmrc': 'lts/jod\n',
     '.commitlintrc.json': json({ extends: ['@carlos3g/commitlint-config'] }),
@@ -67,9 +109,10 @@ function configFiles(/** @type {Stack} */ stack) {
       '*.{js,mjs,cjs,ts,tsx}': ['prettier --write', 'eslint --fix'],
       '*.{json,md,yml,yaml}': ['prettier --write'],
     }),
-    '.prettierignore': 'node_modules/\ndist/\nbuild/\ncoverage/\n',
+    '.prettierignore': 'node_modules/\ndist/\nbuild/\ncoverage/\n.next/\n.expo/\n',
     '.husky/pre-commit': 'npx --no -- lint-staged\n',
     '.husky/commit-msg': 'npx --no -- commitlint --edit "$1"\n',
+    '.husky/pre-push': PRE_PUSH,
   };
 }
 
@@ -104,7 +147,7 @@ function detectAddCommand() {
 
 async function promptStack() {
   if (!process.stdin.isTTY) {
-    throw new Error('No stack given and not running interactively — pass --stack <nest|react|expo|node>.');
+    throw new Error(`No stack given and not running interactively — pass --stack <${Object.keys(STACKS).join('|')}>.`);
   }
 
   const keys = Object.keys(STACKS);
@@ -133,7 +176,7 @@ function writeFile(/** @type {string} */ path, /** @type {string} */ content, /*
   return true;
 }
 
-/** Add the prettier key and lint/format/prepare scripts without clobbering existing ones. */
+/** Add the prettier key and lint/format/typecheck/prepare scripts without clobbering existing ones. */
 function patchPackageJson(/** @type {string} */ pkgPath) {
   /** @type {{ scripts?: Record<string, string>, prettier?: unknown }} */
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
@@ -145,7 +188,12 @@ function patchPackageJson(/** @type {string} */ pkgPath) {
   }
 
   const scripts = pkg.scripts ?? {};
-  for (const [name, command] of Object.entries({ lint: 'eslint .', format: 'prettier --write .', prepare: 'husky' })) {
+  for (const [name, command] of Object.entries({
+    lint: 'eslint .',
+    format: 'prettier --write .',
+    typecheck: 'tsc --noEmit',
+    prepare: 'husky',
+  })) {
     if (scripts[name] === undefined) {
       scripts[name] = command;
       changed = true;
@@ -169,6 +217,7 @@ Usage:
 Stacks:
   nest    NestJS API
   react   React (web)
+  next    Next.js
   expo    Expo / React Native
   node    Plain Node / TypeScript
 
