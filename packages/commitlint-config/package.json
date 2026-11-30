@@ -37,5 +37,9 @@
   },
   "engines": {
     "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@commitlint/lint": "^20.0.0",
+    "@commitlint/load": "^20.0.0"
   }
 }

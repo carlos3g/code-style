@@ -1,8 +1,9 @@
 // @ts-check
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ESLint } from 'eslint';
-import { tempProject } from '../../../test-utils/index.mjs';
+import { repoRoot, tempProject } from '../../../test-utils/index.mjs';
 
 export const srcDir = fileURLToPath(new URL('../src', import.meta.url));
 
@@ -62,12 +63,23 @@ export const fixtureTsconfig = {
  * live in the repo. A `pages/` dir silences `@next/next/no-html-link-for-pages`,
  * which warns on every run when none exists.
  *
- * @param {{ tsconfig?: object, files?: Record<string, string> }} [options]
+ * `reactTypes` links `@types/react` in: without it JSX is typed `any`, and a
+ * "this must not fire" case about JSX would pass vacuously.
+ *
+ * @param {{ tsconfig?: object, files?: Record<string, string>, reactTypes?: boolean }} [options]
  */
-export function lintProject({ tsconfig = fixtureTsconfig, files = {} } = {}) {
+export function lintProject({ tsconfig = fixtureTsconfig, files = {}, reactTypes = false } = {}) {
   return tempProject({
     prefix: 'eslint-config-test-',
-    files: { 'tsconfig.json': JSON.stringify(tsconfig, null, 2), 'pages/.keep': '', ...files },
+    files: {
+      'tsconfig.json': JSON.stringify(tsconfig, null, 2),
+      // Consumers format with the shared config; without it Prettier falls back
+      // to its own defaults (double quotes, 80 columns) and every case drifts.
+      '.prettierrc.json': readFileSync(join(repoRoot, 'packages/prettier-config/index.json'), 'utf8'),
+      'pages/.keep': '',
+      ...files,
+    },
+    links: reactTypes ? { '@types/react': join(repoRoot, 'node_modules/@types/react') } : {},
   });
 }
 
