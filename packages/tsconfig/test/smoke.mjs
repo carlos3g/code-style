@@ -18,9 +18,11 @@ import { fileURLToPath } from 'node:url';
  */
 
 const require = createRequire(import.meta.url);
-// Every variant must compile on each TypeScript major the peer range allows —
-// TS 6 turns options TS 5 merely deprecates (e.g. `moduleResolution: node`) into errors.
+// Every variant must compile across the whole peer range: the floor (TS 5.6 —
+// `noUncheckedSideEffectImports` does not exist before it), the current TS 5,
+// and TS 6, which turns options TS 5 merely deprecates into errors.
 const compilers = [
+  { label: 'TS 5.6 (floor)', tscPath: require.resolve('typescript-min/bin/tsc') },
   { label: 'TS 5', tscPath: require.resolve('typescript/bin/tsc') },
   { label: 'TS 6', tscPath: require.resolve('typescript-6/bin/tsc') },
 ];
@@ -80,7 +82,7 @@ for (const variant of variants) {
 }
 
 // `strict` from base.json must reach a consumer: an implicit-any param must error.
-const probe = compile(compilers[0].tscPath, join(pkgRoot, 'base.json'), 'export const identity = (value) => value;\n');
+const probe = compile(compilers[1].tscPath, join(pkgRoot, 'base.json'), 'export const identity = (value) => value;\n');
 if (!probe.ok && probe.output.includes('implicitly has an')) {
   pass('base.json enforces strict (implicit any rejected) through the extends chain');
 } else {

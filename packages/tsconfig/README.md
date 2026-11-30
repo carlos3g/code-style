@@ -7,6 +7,8 @@ Shared TypeScript configs — the type-checking half of
 yarn add -D @carlos3g/tsconfig typescript
 ```
 
+Requires TypeScript **5.6+** (`vite-react.json` uses `noUncheckedSideEffectImports`).
+
 Point your `tsconfig.json` at the variant that matches the stack:
 
 ```json
