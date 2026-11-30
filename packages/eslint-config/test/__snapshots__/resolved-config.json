@@ -310,7 +310,10 @@
             "allowRegExp": false
           }
         ],
-        "@typescript-eslint/return-await": ["error", "error-handling-correctness-only"],
+        "@typescript-eslint/return-await": [
+          "error",
+          "error-handling-correctness-only"
+        ],
         "@typescript-eslint/triple-slash-reference": "error",
         "@typescript-eslint/unbound-method": "error",
         "@typescript-eslint/unified-signatures": "error",
@@ -319,7 +322,10 @@
         "no-async-promise-executor": "error",
         "no-case-declarations": "error",
         "no-compare-neg-zero": "error",
-        "no-cond-assign": ["error", "except-parens"],
+        "no-cond-assign": [
+          "error",
+          "except-parens"
+        ],
         "no-constant-binary-expression": "error",
         "no-constant-condition": [
           "error",
@@ -347,7 +353,10 @@
         ],
         "no-empty-static-block": "error",
         "no-ex-assign": "error",
-        "no-extra-boolean-cast": ["error", {}],
+        "no-extra-boolean-cast": [
+          "error",
+          {}
+        ],
         "no-fallthrough": [
           "error",
           {
@@ -361,7 +370,10 @@
             "exceptions": []
           }
         ],
-        "no-invalid-regexp": ["error", {}],
+        "no-invalid-regexp": [
+          "error",
+          {}
+        ],
         "no-irregular-whitespace": [
           "error",
           {
@@ -634,6 +646,102 @@
       ]
     },
     "test/helpers.ts": "same as baseline",
+    "test/setup.mjs": {
+      "parserOptions": {
+        "program": null,
+        "project": false,
+        "projectService": false
+      },
+      "rulesAdded": {
+        "constructor-super": "error",
+        "getter-return": [
+          "error",
+          {
+            "allowImplicit": false
+          }
+        ],
+        "no-class-assign": "error",
+        "no-const-assign": "error",
+        "no-dupe-args": "error",
+        "no-dupe-class-members": "error",
+        "no-dupe-keys": "error",
+        "no-func-assign": "error",
+        "no-import-assign": "error",
+        "no-new-native-nonconstructor": "error",
+        "no-obj-calls": "error",
+        "no-redeclare": [
+          "error",
+          {
+            "builtinGlobals": true
+          }
+        ],
+        "no-setter-return": "error",
+        "no-this-before-super": "error",
+        "no-undef": [
+          "error",
+          {
+            "typeof": false
+          }
+        ],
+        "no-unreachable": "error",
+        "no-unsafe-negation": [
+          "error",
+          {
+            "enforceForOrderingRelations": false
+          }
+        ],
+        "no-with": "error"
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/await-thenable",
+        "@typescript-eslint/no-array-delete",
+        "@typescript-eslint/no-base-to-string",
+        "@typescript-eslint/no-confusing-void-expression",
+        "@typescript-eslint/no-deprecated",
+        "@typescript-eslint/no-duplicate-type-constituents",
+        "@typescript-eslint/no-floating-promises",
+        "@typescript-eslint/no-for-in-array",
+        "@typescript-eslint/no-generated-empty-object-type",
+        "@typescript-eslint/no-implied-eval",
+        "@typescript-eslint/no-meaningless-void-operator",
+        "@typescript-eslint/no-misused-promises",
+        "@typescript-eslint/no-misused-spread",
+        "@typescript-eslint/no-mixed-enums",
+        "@typescript-eslint/no-redundant-type-constituents",
+        "@typescript-eslint/no-unnecessary-boolean-literal-compare",
+        "@typescript-eslint/no-unnecessary-condition",
+        "@typescript-eslint/no-unnecessary-template-expression",
+        "@typescript-eslint/no-unnecessary-type-arguments",
+        "@typescript-eslint/no-unnecessary-type-assertion",
+        "@typescript-eslint/no-unnecessary-type-conversion",
+        "@typescript-eslint/no-unnecessary-type-parameters",
+        "@typescript-eslint/no-unsafe-argument",
+        "@typescript-eslint/no-unsafe-assignment",
+        "@typescript-eslint/no-unsafe-call",
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/no-unsafe-enum-assignment",
+        "@typescript-eslint/no-unsafe-enum-comparison",
+        "@typescript-eslint/no-unsafe-member-access",
+        "@typescript-eslint/no-unsafe-return",
+        "@typescript-eslint/no-unsafe-unary-minus",
+        "@typescript-eslint/no-useless-default-assignment",
+        "@typescript-eslint/only-throw-error",
+        "@typescript-eslint/prefer-promise-reject-errors",
+        "@typescript-eslint/prefer-reduce-type-parameter",
+        "@typescript-eslint/prefer-return-this-type",
+        "@typescript-eslint/related-getter-setter-pairs",
+        "@typescript-eslint/require-await",
+        "@typescript-eslint/restrict-plus-operands",
+        "@typescript-eslint/restrict-template-expressions",
+        "@typescript-eslint/return-await",
+        "@typescript-eslint/unbound-method",
+        "@typescript-eslint/use-unknown-in-catch-callback-variable",
+        "no-var",
+        "prefer-const",
+        "prefer-rest-params",
+        "prefer-spread"
+      ]
+    },
     "vite.config.ts": {
       "parserOptions": {
         "program": null,
@@ -804,13 +912,18 @@
         "testing-library/no-await-sync-events": [
           "error",
           {
-            "eventModules": ["fire-event"]
+            "eventModules": [
+              "fire-event"
+            ]
           }
         ],
         "testing-library/no-await-sync-queries": "error",
         "testing-library/no-container": "error",
         "testing-library/no-debugging-utils": "warn",
-        "testing-library/no-dom-import": ["error", "react"],
+        "testing-library/no-dom-import": [
+          "error",
+          "react"
+        ],
         "testing-library/no-global-regexp-flag-in-query": "error",
         "testing-library/no-manual-cleanup": "error",
         "testing-library/no-node-access": "error",
@@ -828,7 +941,9 @@
       }
     },
     "src/app/screen.tsx": {
-      "rulesRemoved": ["react/function-component-definition"]
+      "rulesRemoved": [
+        "react/function-component-definition"
+      ]
     },
     "src/component.tsx": "same as baseline",
     "src/feature.e2e-spec.ts": "same as baseline",
@@ -845,13 +960,18 @@
         "testing-library/no-await-sync-events": [
           "error",
           {
-            "eventModules": ["fire-event"]
+            "eventModules": [
+              "fire-event"
+            ]
           }
         ],
         "testing-library/no-await-sync-queries": "error",
         "testing-library/no-container": "error",
         "testing-library/no-debugging-utils": "warn",
-        "testing-library/no-dom-import": ["error", "react"],
+        "testing-library/no-dom-import": [
+          "error",
+          "react"
+        ],
         "testing-library/no-global-regexp-flag-in-query": "error",
         "testing-library/no-manual-cleanup": "error",
         "testing-library/no-node-access": "error",
@@ -881,13 +1001,18 @@
         "testing-library/no-await-sync-events": [
           "error",
           {
-            "eventModules": ["fire-event"]
+            "eventModules": [
+              "fire-event"
+            ]
           }
         ],
         "testing-library/no-await-sync-queries": "error",
         "testing-library/no-container": "error",
         "testing-library/no-debugging-utils": "warn",
-        "testing-library/no-dom-import": ["error", "react"],
+        "testing-library/no-dom-import": [
+          "error",
+          "react"
+        ],
         "testing-library/no-global-regexp-flag-in-query": "error",
         "testing-library/no-manual-cleanup": "error",
         "testing-library/no-node-access": "error",
@@ -1035,7 +1160,10 @@
             "allowRegExp": false
           }
         ],
-        "@typescript-eslint/return-await": ["error", "error-handling-correctness-only"],
+        "@typescript-eslint/return-await": [
+          "error",
+          "error-handling-correctness-only"
+        ],
         "@typescript-eslint/triple-slash-reference": "error",
         "@typescript-eslint/unbound-method": "error",
         "@typescript-eslint/unified-signatures": "error",
@@ -1044,7 +1172,10 @@
         "no-async-promise-executor": "error",
         "no-case-declarations": "error",
         "no-compare-neg-zero": "error",
-        "no-cond-assign": ["error", "except-parens"],
+        "no-cond-assign": [
+          "error",
+          "except-parens"
+        ],
         "no-constant-binary-expression": "error",
         "no-constant-condition": [
           "error",
@@ -1072,7 +1203,10 @@
         ],
         "no-empty-static-block": "error",
         "no-ex-assign": "error",
-        "no-extra-boolean-cast": ["error", {}],
+        "no-extra-boolean-cast": [
+          "error",
+          {}
+        ],
         "no-fallthrough": [
           "error",
           {
@@ -1086,7 +1220,10 @@
             "exceptions": []
           }
         ],
-        "no-invalid-regexp": ["error", {}],
+        "no-invalid-regexp": [
+          "error",
+          {}
+        ],
         "no-irregular-whitespace": [
           "error",
           {
@@ -1175,7 +1312,9 @@
         "react/jsx-filename-extension": [
           "warn",
           {
-            "extensions": [".tsx"]
+            "extensions": [
+              ".tsx"
+            ]
           }
         ],
         "react/jsx-key": "error",
@@ -1415,6 +1554,105 @@
       ]
     },
     "test/helpers.ts": "same as baseline",
+    "test/setup.mjs": {
+      "parserOptions": {
+        "ecmaFeatures": {
+          "jsx": true
+        },
+        "program": null,
+        "project": false,
+        "projectService": false
+      },
+      "rulesAdded": {
+        "constructor-super": "error",
+        "getter-return": [
+          "error",
+          {
+            "allowImplicit": false
+          }
+        ],
+        "no-class-assign": "error",
+        "no-const-assign": "error",
+        "no-dupe-args": "error",
+        "no-dupe-class-members": "error",
+        "no-dupe-keys": "error",
+        "no-func-assign": "error",
+        "no-import-assign": "error",
+        "no-new-native-nonconstructor": "error",
+        "no-obj-calls": "error",
+        "no-redeclare": [
+          "error",
+          {
+            "builtinGlobals": true
+          }
+        ],
+        "no-setter-return": "error",
+        "no-this-before-super": "error",
+        "no-undef": [
+          "error",
+          {
+            "typeof": false
+          }
+        ],
+        "no-unreachable": "error",
+        "no-unsafe-negation": [
+          "error",
+          {
+            "enforceForOrderingRelations": false
+          }
+        ],
+        "no-with": "error"
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/await-thenable",
+        "@typescript-eslint/no-array-delete",
+        "@typescript-eslint/no-base-to-string",
+        "@typescript-eslint/no-confusing-void-expression",
+        "@typescript-eslint/no-deprecated",
+        "@typescript-eslint/no-duplicate-type-constituents",
+        "@typescript-eslint/no-floating-promises",
+        "@typescript-eslint/no-for-in-array",
+        "@typescript-eslint/no-generated-empty-object-type",
+        "@typescript-eslint/no-implied-eval",
+        "@typescript-eslint/no-meaningless-void-operator",
+        "@typescript-eslint/no-misused-promises",
+        "@typescript-eslint/no-misused-spread",
+        "@typescript-eslint/no-mixed-enums",
+        "@typescript-eslint/no-redundant-type-constituents",
+        "@typescript-eslint/no-unnecessary-boolean-literal-compare",
+        "@typescript-eslint/no-unnecessary-condition",
+        "@typescript-eslint/no-unnecessary-template-expression",
+        "@typescript-eslint/no-unnecessary-type-arguments",
+        "@typescript-eslint/no-unnecessary-type-assertion",
+        "@typescript-eslint/no-unnecessary-type-conversion",
+        "@typescript-eslint/no-unnecessary-type-parameters",
+        "@typescript-eslint/no-unsafe-argument",
+        "@typescript-eslint/no-unsafe-assignment",
+        "@typescript-eslint/no-unsafe-call",
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/no-unsafe-enum-assignment",
+        "@typescript-eslint/no-unsafe-enum-comparison",
+        "@typescript-eslint/no-unsafe-member-access",
+        "@typescript-eslint/no-unsafe-return",
+        "@typescript-eslint/no-unsafe-unary-minus",
+        "@typescript-eslint/no-useless-default-assignment",
+        "@typescript-eslint/only-throw-error",
+        "@typescript-eslint/prefer-promise-reject-errors",
+        "@typescript-eslint/prefer-reduce-type-parameter",
+        "@typescript-eslint/prefer-return-this-type",
+        "@typescript-eslint/related-getter-setter-pairs",
+        "@typescript-eslint/require-await",
+        "@typescript-eslint/restrict-plus-operands",
+        "@typescript-eslint/restrict-template-expressions",
+        "@typescript-eslint/return-await",
+        "@typescript-eslint/unbound-method",
+        "@typescript-eslint/use-unknown-in-catch-callback-variable",
+        "no-var",
+        "prefer-const",
+        "prefer-rest-params",
+        "prefer-spread"
+      ]
+    },
     "vite.config.ts": {
       "parserOptions": {
         "ecmaFeatures": {
@@ -1599,7 +1837,9 @@
         "jest/valid-expect-in-promise": "error",
         "jest/valid-title": "error"
       },
-      "rulesRemoved": ["@typescript-eslint/unbound-method"]
+      "rulesRemoved": [
+        "@typescript-eslint/unbound-method"
+      ]
     },
     "src/app/screen.tsx": "same as baseline",
     "src/component.tsx": "same as baseline",
@@ -1629,7 +1869,9 @@
         "jest/valid-expect-in-promise": "error",
         "jest/valid-title": "error"
       },
-      "rulesRemoved": ["@typescript-eslint/unbound-method"]
+      "rulesRemoved": [
+        "@typescript-eslint/unbound-method"
+      ]
     },
     "src/feature.spec.ts": {
       "rulesAdded": {
@@ -1657,7 +1899,9 @@
         "jest/valid-expect-in-promise": "error",
         "jest/valid-title": "error"
       },
-      "rulesRemoved": ["@typescript-eslint/unbound-method"]
+      "rulesRemoved": [
+        "@typescript-eslint/unbound-method"
+      ]
     },
     "src/feature.test.tsx": {
       "rulesAdded": {
@@ -1685,7 +1929,9 @@
         "jest/valid-expect-in-promise": "error",
         "jest/valid-title": "error"
       },
-      "rulesRemoved": ["@typescript-eslint/unbound-method"]
+      "rulesRemoved": [
+        "@typescript-eslint/unbound-method"
+      ]
     },
     "src/module.ts": {
       "parserOptions": {
@@ -1704,14 +1950,23 @@
         "@typescript-eslint/naming-convention": [
           "error",
           {
-            "format": ["camelCase", "PascalCase", "UPPER_CASE"],
+            "format": [
+              "camelCase",
+              "PascalCase",
+              "UPPER_CASE"
+            ],
             "leadingUnderscore": "allowSingleOrDouble",
             "selector": "default"
           },
           {
             "format": null,
-            "modifiers": ["requiresQuotes"],
-            "selector": ["objectLiteralProperty", "typeProperty"]
+            "modifiers": [
+              "requiresQuotes"
+            ],
+            "selector": [
+              "objectLiteralProperty",
+              "typeProperty"
+            ]
           }
         ],
         "@typescript-eslint/no-array-constructor": "error",
@@ -1815,7 +2070,10 @@
             "allowRegExp": false
           }
         ],
-        "@typescript-eslint/return-await": ["error", "error-handling-correctness-only"],
+        "@typescript-eslint/return-await": [
+          "error",
+          "error-handling-correctness-only"
+        ],
         "@typescript-eslint/triple-slash-reference": "error",
         "@typescript-eslint/unbound-method": "error",
         "@typescript-eslint/unified-signatures": "error",
@@ -1824,7 +2082,10 @@
         "no-async-promise-executor": "error",
         "no-case-declarations": "error",
         "no-compare-neg-zero": "error",
-        "no-cond-assign": ["error", "except-parens"],
+        "no-cond-assign": [
+          "error",
+          "except-parens"
+        ],
         "no-constant-binary-expression": "error",
         "no-constant-condition": [
           "error",
@@ -1852,7 +2113,10 @@
         ],
         "no-empty-static-block": "error",
         "no-ex-assign": "error",
-        "no-extra-boolean-cast": ["error", {}],
+        "no-extra-boolean-cast": [
+          "error",
+          {}
+        ],
         "no-fallthrough": [
           "error",
           {
@@ -1866,7 +2130,10 @@
             "exceptions": []
           }
         ],
-        "no-invalid-regexp": ["error", {}],
+        "no-invalid-regexp": [
+          "error",
+          {}
+        ],
         "no-irregular-whitespace": [
           "error",
           {
@@ -2166,7 +2433,128 @@
         "jest/valid-expect-in-promise": "error",
         "jest/valid-title": "error"
       },
-      "rulesRemoved": ["@typescript-eslint/unbound-method"]
+      "rulesRemoved": [
+        "@typescript-eslint/unbound-method"
+      ]
+    },
+    "test/setup.mjs": {
+      "parserOptions": {
+        "program": null,
+        "project": false,
+        "projectService": false
+      },
+      "rulesAdded": {
+        "constructor-super": "error",
+        "getter-return": [
+          "error",
+          {
+            "allowImplicit": false
+          }
+        ],
+        "jest/expect-expect": "warn",
+        "jest/no-alias-methods": "error",
+        "jest/no-commented-out-tests": "warn",
+        "jest/no-conditional-expect": "error",
+        "jest/no-deprecated-functions": "error",
+        "jest/no-disabled-tests": "warn",
+        "jest/no-done-callback": "error",
+        "jest/no-export": "error",
+        "jest/no-focused-tests": "error",
+        "jest/no-identical-title": "error",
+        "jest/no-interpolation-in-snapshots": "error",
+        "jest/no-jasmine-globals": "error",
+        "jest/no-mocks-import": "error",
+        "jest/no-standalone-expect": "error",
+        "jest/no-test-prefixes": "error",
+        "jest/prefer-to-be": "error",
+        "jest/prefer-to-contain": "error",
+        "jest/prefer-to-have-length": "error",
+        "jest/valid-describe-callback": "error",
+        "jest/valid-expect": "error",
+        "jest/valid-expect-in-promise": "error",
+        "jest/valid-title": "error",
+        "no-class-assign": "error",
+        "no-const-assign": "error",
+        "no-dupe-args": "error",
+        "no-dupe-class-members": "error",
+        "no-dupe-keys": "error",
+        "no-func-assign": "error",
+        "no-import-assign": "error",
+        "no-new-native-nonconstructor": "error",
+        "no-obj-calls": "error",
+        "no-redeclare": [
+          "error",
+          {
+            "builtinGlobals": true
+          }
+        ],
+        "no-setter-return": "error",
+        "no-this-before-super": "error",
+        "no-undef": [
+          "error",
+          {
+            "typeof": false
+          }
+        ],
+        "no-unreachable": "error",
+        "no-unsafe-negation": [
+          "error",
+          {
+            "enforceForOrderingRelations": false
+          }
+        ],
+        "no-with": "error"
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/await-thenable",
+        "@typescript-eslint/naming-convention",
+        "@typescript-eslint/no-array-delete",
+        "@typescript-eslint/no-base-to-string",
+        "@typescript-eslint/no-confusing-void-expression",
+        "@typescript-eslint/no-deprecated",
+        "@typescript-eslint/no-duplicate-type-constituents",
+        "@typescript-eslint/no-floating-promises",
+        "@typescript-eslint/no-for-in-array",
+        "@typescript-eslint/no-generated-empty-object-type",
+        "@typescript-eslint/no-implied-eval",
+        "@typescript-eslint/no-meaningless-void-operator",
+        "@typescript-eslint/no-misused-promises",
+        "@typescript-eslint/no-misused-spread",
+        "@typescript-eslint/no-mixed-enums",
+        "@typescript-eslint/no-redundant-type-constituents",
+        "@typescript-eslint/no-unnecessary-boolean-literal-compare",
+        "@typescript-eslint/no-unnecessary-condition",
+        "@typescript-eslint/no-unnecessary-template-expression",
+        "@typescript-eslint/no-unnecessary-type-arguments",
+        "@typescript-eslint/no-unnecessary-type-assertion",
+        "@typescript-eslint/no-unnecessary-type-conversion",
+        "@typescript-eslint/no-unnecessary-type-parameters",
+        "@typescript-eslint/no-unsafe-argument",
+        "@typescript-eslint/no-unsafe-assignment",
+        "@typescript-eslint/no-unsafe-call",
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/no-unsafe-enum-assignment",
+        "@typescript-eslint/no-unsafe-enum-comparison",
+        "@typescript-eslint/no-unsafe-member-access",
+        "@typescript-eslint/no-unsafe-return",
+        "@typescript-eslint/no-unsafe-unary-minus",
+        "@typescript-eslint/no-useless-default-assignment",
+        "@typescript-eslint/only-throw-error",
+        "@typescript-eslint/prefer-promise-reject-errors",
+        "@typescript-eslint/prefer-reduce-type-parameter",
+        "@typescript-eslint/prefer-return-this-type",
+        "@typescript-eslint/related-getter-setter-pairs",
+        "@typescript-eslint/require-await",
+        "@typescript-eslint/restrict-plus-operands",
+        "@typescript-eslint/restrict-template-expressions",
+        "@typescript-eslint/return-await",
+        "@typescript-eslint/unbound-method",
+        "@typescript-eslint/use-unknown-in-catch-callback-variable",
+        "no-var",
+        "prefer-const",
+        "prefer-rest-params",
+        "prefer-spread"
+      ]
     },
     "vite.config.ts": {
       "parserOptions": {
@@ -2225,7 +2613,9 @@
   "next": {
     ".next/server.js": "ignored",
     "app/page.tsx": {
-      "rulesRemoved": ["react/function-component-definition"]
+      "rulesRemoved": [
+        "react/function-component-definition"
+      ]
     },
     "dist/index.js": "ignored",
     "eslint.config.mjs": {
@@ -2328,11 +2718,15 @@
       ]
     },
     "pages/index.tsx": {
-      "rulesRemoved": ["react/function-component-definition"]
+      "rulesRemoved": [
+        "react/function-component-definition"
+      ]
     },
     "src/__tests__/feature.ts": "same as baseline",
     "src/app/screen.tsx": {
-      "rulesRemoved": ["react/function-component-definition"]
+      "rulesRemoved": [
+        "react/function-component-definition"
+      ]
     },
     "src/component.tsx": "same as baseline",
     "src/feature.e2e-spec.ts": "same as baseline",
@@ -2484,7 +2878,10 @@
             "allowRegExp": false
           }
         ],
-        "@typescript-eslint/return-await": ["error", "error-handling-correctness-only"],
+        "@typescript-eslint/return-await": [
+          "error",
+          "error-handling-correctness-only"
+        ],
         "@typescript-eslint/triple-slash-reference": "error",
         "@typescript-eslint/unbound-method": "error",
         "@typescript-eslint/unified-signatures": "error",
@@ -2493,7 +2890,10 @@
         "no-async-promise-executor": "error",
         "no-case-declarations": "error",
         "no-compare-neg-zero": "error",
-        "no-cond-assign": ["error", "except-parens"],
+        "no-cond-assign": [
+          "error",
+          "except-parens"
+        ],
         "no-constant-binary-expression": "error",
         "no-constant-condition": [
           "error",
@@ -2521,7 +2921,10 @@
         ],
         "no-empty-static-block": "error",
         "no-ex-assign": "error",
-        "no-extra-boolean-cast": ["error", {}],
+        "no-extra-boolean-cast": [
+          "error",
+          {}
+        ],
         "no-fallthrough": [
           "error",
           {
@@ -2535,7 +2938,10 @@
             "exceptions": []
           }
         ],
-        "no-invalid-regexp": ["error", {}],
+        "no-invalid-regexp": [
+          "error",
+          {}
+        ],
         "no-irregular-whitespace": [
           "error",
           {
@@ -2624,7 +3030,9 @@
         "react/jsx-filename-extension": [
           "warn",
           {
-            "extensions": [".tsx"]
+            "extensions": [
+              ".tsx"
+            ]
           }
         ],
         "react/jsx-key": "error",
@@ -2864,6 +3272,105 @@
       ]
     },
     "test/helpers.ts": "same as baseline",
+    "test/setup.mjs": {
+      "parserOptions": {
+        "ecmaFeatures": {
+          "jsx": true
+        },
+        "program": null,
+        "project": false,
+        "projectService": false
+      },
+      "rulesAdded": {
+        "constructor-super": "error",
+        "getter-return": [
+          "error",
+          {
+            "allowImplicit": false
+          }
+        ],
+        "no-class-assign": "error",
+        "no-const-assign": "error",
+        "no-dupe-args": "error",
+        "no-dupe-class-members": "error",
+        "no-dupe-keys": "error",
+        "no-func-assign": "error",
+        "no-import-assign": "error",
+        "no-new-native-nonconstructor": "error",
+        "no-obj-calls": "error",
+        "no-redeclare": [
+          "error",
+          {
+            "builtinGlobals": true
+          }
+        ],
+        "no-setter-return": "error",
+        "no-this-before-super": "error",
+        "no-undef": [
+          "error",
+          {
+            "typeof": false
+          }
+        ],
+        "no-unreachable": "error",
+        "no-unsafe-negation": [
+          "error",
+          {
+            "enforceForOrderingRelations": false
+          }
+        ],
+        "no-with": "error"
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/await-thenable",
+        "@typescript-eslint/no-array-delete",
+        "@typescript-eslint/no-base-to-string",
+        "@typescript-eslint/no-confusing-void-expression",
+        "@typescript-eslint/no-deprecated",
+        "@typescript-eslint/no-duplicate-type-constituents",
+        "@typescript-eslint/no-floating-promises",
+        "@typescript-eslint/no-for-in-array",
+        "@typescript-eslint/no-generated-empty-object-type",
+        "@typescript-eslint/no-implied-eval",
+        "@typescript-eslint/no-meaningless-void-operator",
+        "@typescript-eslint/no-misused-promises",
+        "@typescript-eslint/no-misused-spread",
+        "@typescript-eslint/no-mixed-enums",
+        "@typescript-eslint/no-redundant-type-constituents",
+        "@typescript-eslint/no-unnecessary-boolean-literal-compare",
+        "@typescript-eslint/no-unnecessary-condition",
+        "@typescript-eslint/no-unnecessary-template-expression",
+        "@typescript-eslint/no-unnecessary-type-arguments",
+        "@typescript-eslint/no-unnecessary-type-assertion",
+        "@typescript-eslint/no-unnecessary-type-conversion",
+        "@typescript-eslint/no-unnecessary-type-parameters",
+        "@typescript-eslint/no-unsafe-argument",
+        "@typescript-eslint/no-unsafe-assignment",
+        "@typescript-eslint/no-unsafe-call",
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/no-unsafe-enum-assignment",
+        "@typescript-eslint/no-unsafe-enum-comparison",
+        "@typescript-eslint/no-unsafe-member-access",
+        "@typescript-eslint/no-unsafe-return",
+        "@typescript-eslint/no-unsafe-unary-minus",
+        "@typescript-eslint/no-useless-default-assignment",
+        "@typescript-eslint/only-throw-error",
+        "@typescript-eslint/prefer-promise-reject-errors",
+        "@typescript-eslint/prefer-reduce-type-parameter",
+        "@typescript-eslint/prefer-return-this-type",
+        "@typescript-eslint/related-getter-setter-pairs",
+        "@typescript-eslint/require-await",
+        "@typescript-eslint/restrict-plus-operands",
+        "@typescript-eslint/restrict-template-expressions",
+        "@typescript-eslint/return-await",
+        "@typescript-eslint/unbound-method",
+        "@typescript-eslint/use-unknown-in-catch-callback-variable",
+        "no-var",
+        "prefer-const",
+        "prefer-rest-params",
+        "prefer-spread"
+      ]
+    },
     "vite.config.ts": {
       "parserOptions": {
         "ecmaFeatures": {
@@ -3252,7 +3759,10 @@
             "allowRegExp": false
           }
         ],
-        "@typescript-eslint/return-await": ["error", "error-handling-correctness-only"],
+        "@typescript-eslint/return-await": [
+          "error",
+          "error-handling-correctness-only"
+        ],
         "@typescript-eslint/triple-slash-reference": "error",
         "@typescript-eslint/unbound-method": "error",
         "@typescript-eslint/unified-signatures": "error",
@@ -3261,7 +3771,10 @@
         "no-async-promise-executor": "error",
         "no-case-declarations": "error",
         "no-compare-neg-zero": "error",
-        "no-cond-assign": ["error", "except-parens"],
+        "no-cond-assign": [
+          "error",
+          "except-parens"
+        ],
         "no-constant-binary-expression": "error",
         "no-constant-condition": [
           "error",
@@ -3289,7 +3802,10 @@
         ],
         "no-empty-static-block": "error",
         "no-ex-assign": "error",
-        "no-extra-boolean-cast": ["error", {}],
+        "no-extra-boolean-cast": [
+          "error",
+          {}
+        ],
         "no-fallthrough": [
           "error",
           {
@@ -3303,7 +3819,10 @@
             "exceptions": []
           }
         ],
-        "no-invalid-regexp": ["error", {}],
+        "no-invalid-regexp": [
+          "error",
+          {}
+        ],
         "no-irregular-whitespace": [
           "error",
           {
@@ -3392,7 +3911,9 @@
         "react/jsx-filename-extension": [
           "warn",
           {
-            "extensions": [".tsx"]
+            "extensions": [
+              ".tsx"
+            ]
           }
         ],
         "react/jsx-key": "error",
@@ -3632,6 +4153,105 @@
       ]
     },
     "test/helpers.ts": "same as baseline",
+    "test/setup.mjs": {
+      "parserOptions": {
+        "ecmaFeatures": {
+          "jsx": true
+        },
+        "program": null,
+        "project": false,
+        "projectService": false
+      },
+      "rulesAdded": {
+        "constructor-super": "error",
+        "getter-return": [
+          "error",
+          {
+            "allowImplicit": false
+          }
+        ],
+        "no-class-assign": "error",
+        "no-const-assign": "error",
+        "no-dupe-args": "error",
+        "no-dupe-class-members": "error",
+        "no-dupe-keys": "error",
+        "no-func-assign": "error",
+        "no-import-assign": "error",
+        "no-new-native-nonconstructor": "error",
+        "no-obj-calls": "error",
+        "no-redeclare": [
+          "error",
+          {
+            "builtinGlobals": true
+          }
+        ],
+        "no-setter-return": "error",
+        "no-this-before-super": "error",
+        "no-undef": [
+          "error",
+          {
+            "typeof": false
+          }
+        ],
+        "no-unreachable": "error",
+        "no-unsafe-negation": [
+          "error",
+          {
+            "enforceForOrderingRelations": false
+          }
+        ],
+        "no-with": "error"
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/await-thenable",
+        "@typescript-eslint/no-array-delete",
+        "@typescript-eslint/no-base-to-string",
+        "@typescript-eslint/no-confusing-void-expression",
+        "@typescript-eslint/no-deprecated",
+        "@typescript-eslint/no-duplicate-type-constituents",
+        "@typescript-eslint/no-floating-promises",
+        "@typescript-eslint/no-for-in-array",
+        "@typescript-eslint/no-generated-empty-object-type",
+        "@typescript-eslint/no-implied-eval",
+        "@typescript-eslint/no-meaningless-void-operator",
+        "@typescript-eslint/no-misused-promises",
+        "@typescript-eslint/no-misused-spread",
+        "@typescript-eslint/no-mixed-enums",
+        "@typescript-eslint/no-redundant-type-constituents",
+        "@typescript-eslint/no-unnecessary-boolean-literal-compare",
+        "@typescript-eslint/no-unnecessary-condition",
+        "@typescript-eslint/no-unnecessary-template-expression",
+        "@typescript-eslint/no-unnecessary-type-arguments",
+        "@typescript-eslint/no-unnecessary-type-assertion",
+        "@typescript-eslint/no-unnecessary-type-conversion",
+        "@typescript-eslint/no-unnecessary-type-parameters",
+        "@typescript-eslint/no-unsafe-argument",
+        "@typescript-eslint/no-unsafe-assignment",
+        "@typescript-eslint/no-unsafe-call",
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/no-unsafe-enum-assignment",
+        "@typescript-eslint/no-unsafe-enum-comparison",
+        "@typescript-eslint/no-unsafe-member-access",
+        "@typescript-eslint/no-unsafe-return",
+        "@typescript-eslint/no-unsafe-unary-minus",
+        "@typescript-eslint/no-useless-default-assignment",
+        "@typescript-eslint/only-throw-error",
+        "@typescript-eslint/prefer-promise-reject-errors",
+        "@typescript-eslint/prefer-reduce-type-parameter",
+        "@typescript-eslint/prefer-return-this-type",
+        "@typescript-eslint/related-getter-setter-pairs",
+        "@typescript-eslint/require-await",
+        "@typescript-eslint/restrict-plus-operands",
+        "@typescript-eslint/restrict-template-expressions",
+        "@typescript-eslint/return-await",
+        "@typescript-eslint/unbound-method",
+        "@typescript-eslint/use-unknown-in-catch-callback-variable",
+        "no-var",
+        "prefer-const",
+        "prefer-rest-params",
+        "prefer-spread"
+      ]
+    },
     "vite.config.ts": {
       "parserOptions": {
         "ecmaFeatures": {

@@ -6,16 +6,19 @@ import { lint, lintProject, stackPresets } from './helpers.mjs';
 /**
  * Scaffolded projects type-check only `src/` (`include: ['src']`), so root tool
  * configs like `eslint.config.mjs` and `vite.config.ts` sit outside every
- * tsconfig. The presets must lint them untyped instead of failing to parse.
+ * tsconfig. The presets must lint them untyped instead of failing to parse —
+ * and no type-aware rule may reach them, or ESLint crashes the whole run
+ * (`test/setup.mjs` once hit `jest/unbound-method` in the nest preset).
  */
 
 const files = {
   'eslint.config.mjs': "import config from './preset.mjs';\n\nexport default config;\n",
   'vite.config.ts': 'export default { plugins: [] };\n',
+  'test/setup.mjs': 'export const setup = () => {};\n',
   'src/app.ts': 'export const app = 1;\n',
 };
 
-describe('root configs outside the tsconfig lint without parse errors', () => {
+describe('files outside the tsconfig lint without parse errors or crashes', () => {
   const project = lintProject({
     tsconfig: { compilerOptions: { strict: true, jsx: 'react-jsx', skipLibCheck: true }, include: ['src'] },
     files,

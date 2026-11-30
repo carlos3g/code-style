@@ -33,6 +33,7 @@ const fileKinds = [
   'src/feature.test.tsx',
   'src/__tests__/feature.ts',
   'test/helpers.ts',
+  'test/setup.mjs',
   'src/feature.e2e-spec.ts',
   'src/app/screen.tsx',
   'app/page.tsx',
