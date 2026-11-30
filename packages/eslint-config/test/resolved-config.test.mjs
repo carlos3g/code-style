@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { after, describe, it } from 'node:test';
 import { ESLint } from 'eslint';
 import { matchSnapshot, tempProject } from '../../../test-utils/index.mjs';
-import { srcDir, stackPresets } from './helpers.mjs';
+import { fileKinds, srcDir, stackPresets } from './helpers.mjs';
 
 /**
  * Contract snapshot: the configuration each stack preset actually resolves to,
@@ -21,26 +21,6 @@ import { srcDir, stackPresets } from './helpers.mjs';
 const snapshotPath = new URL('./__snapshots__/resolved-config.json', import.meta.url).pathname;
 
 const BASELINE = 'src/module.ts';
-
-/** File kinds whose config can legitimately differ from the baseline. */
-const fileKinds = [
-  'src/component.tsx',
-  'src/script.js',
-  'src/script.mjs',
-  'vite.config.ts',
-  'eslint.config.mjs',
-  'src/feature.spec.ts',
-  'src/feature.test.tsx',
-  'src/__tests__/feature.ts',
-  'test/helpers.ts',
-  'test/setup.mjs',
-  'src/feature.e2e-spec.ts',
-  'src/app/screen.tsx',
-  'app/page.tsx',
-  'pages/index.tsx',
-  'dist/index.js',
-  '.next/server.js',
-];
 
 const SEVERITY = ['off', 'warn', 'error'];
 
@@ -65,7 +45,9 @@ function contractOf(config) {
       rules[id] = options.length > 0 ? [level, ...options] : level;
     }
   }
-  const { tsconfigRootDir: _machineSpecific, ...parserOptions } = config.languageOptions?.parserOptions ?? {};
+  // `tsconfigRootDir` is an absolute, machine-specific path.
+  const parserOptions = { ...config.languageOptions?.parserOptions };
+  delete parserOptions.tsconfigRootDir;
   return { rules, parserOptions, settings: config.settings ?? {} };
 }
 

@@ -140,3 +140,23 @@ export function packedFiles(/** @type {string} */ pkgDir) {
   const [{ files }] = /** @type {{ files: { path: string }[] }[]} */ (JSON.parse(output));
   return files.map((file) => file.path).sort();
 }
+
+/**
+ * Every file a manifest points consumers at — `main`, `bin` and each
+ * `exports` target — normalized to a tarball-relative path.
+ */
+export function entryPoints(/** @type {Record<string, any>} */ manifest) {
+  /** @type {string[]} */
+  const targets = [];
+  const collect = (/** @type {unknown} */ value) => {
+    if (typeof value === 'string') {
+      targets.push(value);
+    } else if (value && typeof value === 'object') {
+      Object.values(value).forEach(collect);
+    }
+  };
+  collect(manifest.main);
+  collect(manifest.bin);
+  collect(manifest.exports);
+  return [...new Set(targets.map((target) => target.replace(/^\.\//, '')))].sort();
+}

@@ -13,6 +13,29 @@ export const presets = ['base', 'nest', 'expo', 'react', 'next', 'jest', 'pretti
 export const stackPresets = ['base', 'nest', 'react', 'next', 'expo'];
 
 /**
+ * File kinds whose resolved config can legitimately differ — tests, JS, root
+ * tool configs, framework route dirs, build output.
+ */
+export const fileKinds = [
+  'src/component.tsx',
+  'src/script.js',
+  'src/script.mjs',
+  'vite.config.ts',
+  'eslint.config.mjs',
+  'src/feature.spec.ts',
+  'src/feature.test.tsx',
+  'src/__tests__/feature.ts',
+  'test/helpers.ts',
+  'test/setup.mjs',
+  'src/feature.e2e-spec.ts',
+  'src/app/screen.tsx',
+  'app/page.tsx',
+  'pages/index.tsx',
+  'dist/index.js',
+  '.next/server.js',
+];
+
+/**
  * Plugin versions that would otherwise be auto-detected from installed
  * packages — fixture projects have no `jest` or `react` package.
  */
