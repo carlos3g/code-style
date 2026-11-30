@@ -69,15 +69,22 @@ CI runs exactly these.
    `README.md`). No `eslint-disable` / `any` without a recorded reason.
 3. If you add a plugin, put it in the package's **`dependencies`** (consumers
    need it), not `devDependencies`.
-4. Add or extend a case in `packages/eslint-config/test/smoke.mjs` so the new
-   behavior is asserted.
+4. Add or extend a case in `packages/eslint-config/test/rules.test.mjs` so the
+   new behavior is asserted — a `wants` case where it must fire and an
+   `unwanted` case where it must stay quiet.
 5. Run `yarn check && yarn lint && yarn test`.
 
-`smoke.mjs` loads every preset, then lints fixtures and asserts the expected
-rules actually fire. Fixtures are written to a throwaway temp dir with a real
-`tsconfig.json`, because the type-checked rules need `projectService`. Copy that
-temp-dir pattern for any manual verification — linting a stray file from the
-repo root yields _"File ignored because outside of base path"_.
+## Tests
+
+Every package's suite runs on Node's built-in `node:test`
+(`node --test test/*.test.mjs`); shared helpers live in `test-utils/` at the
+root, outside the published packages.
+
+Fixtures are written to throwaway temp dirs (`tempProject` / `lintProject`)
+with a real `tsconfig.json`, because the type-checked rules need
+`projectService` — and so the repo never carries files with intentional
+violations. Copy that pattern for any manual verification: linting a stray file
+from the repo root yields _"File ignored because outside of base path"_.
 
 ## Examples
 
