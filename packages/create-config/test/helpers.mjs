@@ -23,10 +23,19 @@ export function fixtureProject({ withPackageJson = true, link = /** @type {strin
   });
 }
 
-/** Run a node script in `cwd`, capturing output. Throws (with stdout/stderr) on a non-zero exit. */
-export function runNode(/** @type {string} */ cwd, /** @type {string[]} */ args) {
+/**
+ * Run a node script in `cwd`, capturing output. Throws (with stdout/stderr) on
+ * a non-zero exit. `npm_config_user_agent` is cleared so the printed install
+ * command does not depend on which package manager runs the tests.
+ */
+export function runNode(
+  /** @type {string} */ cwd,
+  /** @type {string[]} */ args,
+  /** @type {Record<string, string>} */ env = {}
+) {
   return execFileSync(process.execPath, args, {
     cwd,
+    env: { ...process.env, npm_config_user_agent: '', ...env },
     encoding: 'utf8',
     // Capture stderr instead of inheriting it — keeps expected failures quiet.
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -34,4 +43,8 @@ export function runNode(/** @type {string} */ cwd, /** @type {string[]} */ args)
 }
 
 /** Run the CLI in `cwd`. */
-export const runCli = (/** @type {string} */ cwd, /** @type {string[]} */ args) => runNode(cwd, [cliPath, ...args]);
+export const runCli = (
+  /** @type {string} */ cwd,
+  /** @type {string[]} */ args,
+  /** @type {Record<string, string>} */ env = {}
+) => runNode(cwd, [cliPath, ...args], env);

@@ -35,6 +35,13 @@ jobs:
       - name: Test
         run: yarn test
 
+      # Coverage thresholds need Node 22.8+. The CLI is the one package where
+      # line coverage is meaningful — the config packages are covered by
+      # snapshots and invariants instead.
+      - name: Coverage (create-config)
+        if: matrix.node == 22
+        run: yarn workspace @carlos3g/create-config test:coverage
+
   # The peer ranges promise support down to their floor; the lockfile only
   # ever tests the latest. Pin the floors and run everything that must work
   # there. Snapshots are skipped: they pin byte-identical config at the locked

@@ -27,12 +27,14 @@
   },
   "files": [
     "index.mjs",
+    "lib.mjs",
     "LICENSE",
     "README.md"
   ],
   "scripts": {
-    "check": "node --check index.mjs",
-    "test": "node --test test/*.test.mjs"
+    "check": "node --check index.mjs && node --check lib.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=lib.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/*.test.mjs"
   },
   "publishConfig": {
     "access": "public"
