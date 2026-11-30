@@ -1,0 +1,13 @@
+{
+  "files": [
+    "LICENSE",
+    "README.md",
+    "base.json",
+    "nestjs.json",
+    "next.json",
+    "node.json",
+    "package.json",
+    "react-native.json",
+    "vite-react.json"
+  ]
+}

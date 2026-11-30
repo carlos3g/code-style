@@ -1,0 +1,17 @@
+{
+  "files": [
+    "LICENSE",
+    "README.md",
+    "package.json",
+    "src/base.mjs",
+    "src/expo.mjs",
+    "src/index.mjs",
+    "src/jest.mjs",
+    "src/nest.mjs",
+    "src/next.mjs",
+    "src/prettier.mjs",
+    "src/react-core.mjs",
+    "src/react.mjs",
+    "src/untyped-files.mjs"
+  ]
+}

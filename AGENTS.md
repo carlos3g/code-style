@@ -86,6 +86,23 @@ with a real `tsconfig.json`, because the type-checked rules need
 violations. Copy that pattern for any manual verification: linting a stray file
 from the repo root yields _"File ignored because outside of base path"_.
 
+### Contract snapshots
+
+`test/__snapshots__/*.json` record each package's _contract_ — what consumers
+actually get:
+
+- `eslint-config`: the resolved config of every stack preset per file kind
+  (enabled rules, options, parser options, ignored files);
+- `tsconfig`: the compiler options each variant resolves to (`tsc --showConfig`);
+- `create-config`: every file scaffolded per stack;
+- every package: the published tarball's file list.
+
+A refactor that keeps behavior identical leaves them untouched. When a change
+is **intended** (a new rule, a plugin upgrade changing a recommended set),
+regenerate with `UPDATE_SNAPSHOTS=1 yarn test` and review the diff like code —
+it is the precise statement of what changed for consumers. A missing snapshot
+fails in CI; never generate snapshots on the build machine.
+
 ## Examples
 
 `examples/*` are real (unpublished) projects that consume the packages via

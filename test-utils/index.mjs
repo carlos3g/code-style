@@ -1,5 +1,6 @@
 // @ts-check
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -124,4 +125,18 @@ export function matchSnapshot(
     entry.stored[key],
     `Snapshot "${key}" changed. If the change is intended, run with UPDATE_SNAPSHOTS=1 and commit the diff.`
   );
+}
+
+/**
+ * The files `npm pack` would put in `pkgDir`'s tarball — i.e. what consumers
+ * actually receive, as decided by `package.json#files` and npm's own rules.
+ */
+export function packedFiles(/** @type {string} */ pkgDir) {
+  const output = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
+    cwd: pkgDir,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const [{ files }] = /** @type {{ files: { path: string }[] }[]} */ (JSON.parse(output));
+  return files.map((file) => file.path).sort();
 }

@@ -1,0 +1,8 @@
+{
+  "files": [
+    "LICENSE",
+    "README.md",
+    "index.mjs",
+    "package.json"
+  ]
+}

@@ -4,3 +4,6 @@
 # Tooling artifacts.
 .turbo/
 yarn.lock
+
+# Test snapshots — written by test-utils/matchSnapshot, reviewed as diffs.
+**/__snapshots__/
