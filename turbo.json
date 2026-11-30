@@ -11,7 +11,8 @@
       "dependsOn": ["transit"]
     },
     "test": {
-      "cache": false
+      "cache": false,
+      "passThroughEnv": ["CI", "SNAPSHOTS", "UPDATE_SNAPSHOTS"]
     }
   }
 }
