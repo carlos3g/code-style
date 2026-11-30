@@ -34,3 +34,55 @@ jobs:
 
       - name: Test
         run: yarn test
+
+  # The peer ranges promise support down to their floor; the lockfile only
+  # ever tests the latest. Pin the floors and run everything that must work
+  # there. Snapshots are skipped: they pin byte-identical config at the locked
+  # versions only.
+  floor:
+    name: floor (${{ matrix.label }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: eslint 9.22 · typescript 5.6
+            resolutions: '{ "eslint": "9.22.0", "typescript": "~5.6.3" }'
+            run: yarn check && yarn lint && yarn test
+          # eslint-config alone allows TypeScript 5.0 (tsconfig needs 5.6).
+          - label: eslint 9.22 · typescript 5.0 · eslint-config
+            resolutions: '{ "eslint": "9.22.0", "typescript": "~5.0.4" }'
+            run: >-
+              yarn workspace @carlos3g/eslint-config test &&
+              yarn workspace @examples/nest-api check &&
+              yarn workspace @examples/nest-api lint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Pin floor versions
+        env:
+          RESOLUTIONS: ${{ matrix.resolutions }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.resolutions = JSON.parse(process.env.RESOLUTIONS);
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2));
+          '
+
+      - name: Install dependencies at the floor
+        run: yarn install
+        env:
+          YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
+
+      - name: Test
+        run: ${{ matrix.run }}
+        env:
+          SNAPSHOTS: skip

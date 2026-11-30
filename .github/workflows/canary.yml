@@ -1,0 +1,65 @@
+name: Canary
+
+# Consumers never get this repo's lockfile: they resolve every dependency fresh
+# within our ranges. A plugin release inside those ranges can break them while
+# CI here stays green. Weekly, install without the lockfile — exactly what a
+# consumer gets today — and run the suite. A failure opens (or updates) an issue.
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # Mondays, 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  latest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Install the latest versions within our ranges
+        run: |
+          rm yarn.lock
+          yarn install
+        env:
+          YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
+
+      - name: Test
+        run: yarn check && yarn lint && yarn test
+        env:
+          # Snapshot drift here is expected and informational — it shows up as
+          # a reviewable diff when the lockfile is next updated.
+          SNAPSHOTS: skip
+
+  report:
+    needs: latest
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the canary issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Canary: latest dependencies within our ranges break the build'
+          body="The weekly canary installed every dependency fresh (no lockfile) and the suite failed: $RUN_URL
+
+          Consumers resolving our ranges today get these versions. Reproduce with \`rm yarn.lock && yarn install && yarn test\`."
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Still failing: $RUN_URL"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

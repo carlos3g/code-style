@@ -103,6 +103,20 @@ regenerate with `UPDATE_SNAPSHOTS=1 yarn test` and review the diff like code —
 it is the precise statement of what changed for consumers. A missing snapshot
 fails in CI; never generate snapshots on the build machine.
 
+### Compatibility
+
+The lockfile only ever tests the newest versions, but consumers run anything
+the peer ranges allow and resolve every dependency fresh. Two jobs cover that:
+
+- **floor** (`ci.yml`, every push/PR): pins ESLint and TypeScript to the bottom
+  of the peer ranges and runs the suite. Raising a peer floor means updating
+  this matrix in the same commit.
+- **canary** (`canary.yml`, weekly): installs without the lockfile — what a
+  consumer gets today — and opens or updates an issue when the suite fails.
+
+Both set `SNAPSHOTS=skip`: snapshots pin byte-identical config at the locked
+versions only.
+
 ## Examples
 
 `examples/*` are real (unpublished) projects that consume the packages via

@@ -51,6 +51,11 @@ export function tempProject({ prefix = 'code-style-test-', files = {}, links = {
 }
 
 const updating = process.env.UPDATE_SNAPSHOTS === '1';
+// Compatibility runs (floor versions, the canary) check that everything
+// *works* on other dependency versions; byte-identical resolved config is only
+// expected at the locked versions — e.g. newer ESLint cores list rules' default
+// options explicitly.
+const skipping = process.env.SNAPSHOTS === 'skip';
 const inCi = process.env.CI === 'true' || process.env.CI === '1';
 
 /** @type {Map<string, { stored: Record<string, unknown>, touched: Record<string, unknown> }>} */
@@ -91,12 +96,16 @@ function sortKeys(/** @type {unknown} */ value) {
  * - `UPDATE_SNAPSHOTS=1` rewrites the file from this run's values.
  * - A missing key is written locally, but fails in CI: snapshots are reviewed
  *   and committed, never generated on the build machine.
+ * - `SNAPSHOTS=skip` turns this into a no-op (compatibility runs).
  */
 export function matchSnapshot(
   /** @type {string} */ snapshotPath,
   /** @type {string} */ key,
   /** @type {unknown} */ value
 ) {
+  if (skipping) {
+    return;
+  }
   let entry = snapshotFiles.get(snapshotPath);
   if (!entry) {
     const stored = existsSync(snapshotPath) ? JSON.parse(readFileSync(snapshotPath, 'utf8')) : {};
