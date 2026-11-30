@@ -1,0 +1,9 @@
+{
+  "extends": "@carlos3g/tsconfig/vite-react.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}

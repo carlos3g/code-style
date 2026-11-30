@@ -2,8 +2,10 @@
   "extends": "@carlos3g/tsconfig/nestjs.json",
   "compilerOptions": {
     "paths": {
-      "@app/*": ["./src/*"]
-    }
+      "@app/*": ["./src/*"],
+      "@test/*": ["./test/*"]
+    },
+    "types": ["jest", "node"]
   },
-  "include": ["src"]
+  "include": ["src", "test"]
 }

@@ -122,9 +122,18 @@ versions only.
 `examples/*` are real (unpublished) projects that consume the packages via
 `workspace:*`. They are type-checked (`tsc --noEmit`) and linted with the actual
 presets in CI, so a preset or `tsconfig` regression fails the build instead of
-silently rotting the README snippets. `examples/nest-api` hosts the NestJS
-patterns documented in `README.md`. Keep examples green; when a preset change
-legitimately requires example code to change, change both in the same commit.
+silently rotting the README snippets. They are also the **false-positive
+guard**: idiomatic code following `README.md` must pass the presets with zero
+messages and no disable comments.
+
+- `examples/nest-api` — the NestJS patterns, plus unit and e2e specs (jest
+  layer, real `jest`/`supertest` types).
+- `examples/react-app` — the frontend patterns with real React and TanStack
+  Query types (`react` preset, `vite-react.json`).
+
+Keep examples green; when a preset change legitimately requires example code
+to change, change both in the same commit. If an example needs a disable
+comment, the preset is wrong — fix the preset.
 
 ## Adding a new package
 

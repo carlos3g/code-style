@@ -19,7 +19,14 @@
   "devDependencies": {
     "@carlos3g/eslint-config": "workspace:*",
     "@carlos3g/tsconfig": "workspace:*",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^6.0.0",
     "eslint": "^9.22.0",
+    "jest": "^30.0.0",
+    "supertest": "^7.0.0",
     "typescript": "^5.6.0"
   }
 }
