@@ -148,6 +148,28 @@ const suites = {
         wants: ['@typescript-eslint/unbound-method'],
       },
       {
+        file: 'supertest.e2e-spec.ts',
+        why: "supertest's .expect() is an assertion",
+        code: "declare const request: (server: unknown) => { get: (path: string) => { expect: (status: number) => Promise<void> } };\n\nit('responds', async () => {\n  await request({}).get('/').expect(200);\n});\n",
+        unwanted: ['jest/expect-expect'],
+      },
+      {
+        file: 'no-assertion.spec.ts',
+        code: "it('does nothing', () => {\n  const value = 1;\n  void value;\n});\n",
+        wants: ['jest/expect-expect'],
+      },
+      {
+        file: 'mock.spec.ts',
+        why: 'a test double of a contract is a structural object literal',
+        code: 'abstract class RepoContract {\n  public abstract find(): number;\n}\nclass UseCase {\n  public constructor(public readonly repo: RepoContract) {}\n}\nexport const subject = new UseCase({ find: () => 1 });\n',
+        unwanted: ['@typescript-eslint/no-unsafe-class-instance-assignment'],
+      },
+      {
+        file: 'fake-instance.ts',
+        code: 'abstract class RepoContract {\n  public abstract find(): number;\n}\nclass UseCase {\n  public constructor(public readonly repo: RepoContract) {}\n}\nexport const subject = new UseCase({ find: () => 1 });\n',
+        wants: ['@typescript-eslint/no-unsafe-class-instance-assignment'],
+      },
+      {
         file: 'misformatted.ts',
         code: 'export const answer = { value : 42 }\n',
         wants: ['prettier/prettier'],

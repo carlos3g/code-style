@@ -14,6 +14,9 @@ export default [
     rules: {
       ...jest.configs['flat/recommended'].rules,
       ...jest.configs['flat/style'].rules,
+      // supertest's `request(app).get('/').expect(200)` is an assertion — the
+      // NestJS e2e idiom — not a test without one.
+      'jest/expect-expect': ['warn', { assertFunctionNames: ['expect', 'request.**.expect'] }],
     },
   },
   {
@@ -24,6 +27,10 @@ export default [
     rules: {
       '@typescript-eslint/unbound-method': 'off',
       'jest/unbound-method': 'error',
+      // A test double of a contract (`jest.Mocked<QuoteRepositoryContract>`) is a
+      // structural object literal by definition. The rule guards `instanceof` and
+      // private members in production code, where it stays on.
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
     },
   },
 ];

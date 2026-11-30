@@ -1813,7 +1813,15 @@
     "pages/index.tsx": "same as baseline",
     "src/__tests__/feature.ts": {
       "rulesAdded": {
-        "jest/expect-expect": "warn",
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
         "jest/no-alias-methods": "error",
         "jest/no-commented-out-tests": "warn",
         "jest/no-conditional-expect": "error",
@@ -1838,6 +1846,7 @@
         "jest/valid-title": "error"
       },
       "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
         "@typescript-eslint/unbound-method"
       ]
     },
@@ -1845,7 +1854,15 @@
     "src/component.tsx": "same as baseline",
     "src/feature.e2e-spec.ts": {
       "rulesAdded": {
-        "jest/expect-expect": "warn",
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
         "jest/no-alias-methods": "error",
         "jest/no-commented-out-tests": "warn",
         "jest/no-conditional-expect": "error",
@@ -1870,12 +1887,21 @@
         "jest/valid-title": "error"
       },
       "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
         "@typescript-eslint/unbound-method"
       ]
     },
     "src/feature.spec.ts": {
       "rulesAdded": {
-        "jest/expect-expect": "warn",
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
         "jest/no-alias-methods": "error",
         "jest/no-commented-out-tests": "warn",
         "jest/no-conditional-expect": "error",
@@ -1900,12 +1926,21 @@
         "jest/valid-title": "error"
       },
       "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
         "@typescript-eslint/unbound-method"
       ]
     },
     "src/feature.test.tsx": {
       "rulesAdded": {
-        "jest/expect-expect": "warn",
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
         "jest/no-alias-methods": "error",
         "jest/no-commented-out-tests": "warn",
         "jest/no-conditional-expect": "error",
@@ -1930,6 +1965,7 @@
         "jest/valid-title": "error"
       },
       "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
         "@typescript-eslint/unbound-method"
       ]
     },
@@ -2409,7 +2445,15 @@
     },
     "test/helpers.ts": {
       "rulesAdded": {
-        "jest/expect-expect": "warn",
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
         "jest/no-alias-methods": "error",
         "jest/no-commented-out-tests": "warn",
         "jest/no-conditional-expect": "error",
@@ -2434,6 +2478,7 @@
         "jest/valid-title": "error"
       },
       "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
         "@typescript-eslint/unbound-method"
       ]
     },
@@ -2451,7 +2496,15 @@
             "allowImplicit": false
           }
         ],
-        "jest/expect-expect": "warn",
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
         "jest/no-alias-methods": "error",
         "jest/no-commented-out-tests": "warn",
         "jest/no-conditional-expect": "error",
