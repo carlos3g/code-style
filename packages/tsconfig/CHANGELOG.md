@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/carlos3g/code-style/compare/tsconfig-v0.2.0...tsconfig-v0.3.0) (2026-11-30)
+
+
+### Features
+
+* **tsconfig:** require typescript 5.6 or newer ([1f4fc75](https://github.com/carlos3g/code-style/commit/1f4fc755f13775e9773dd19e9576d8b9642501fe))
+
 ## [0.2.0](https://github.com/carlos3g/code-style/compare/tsconfig-v0.1.0...tsconfig-v0.2.0) (2026-11-29)
 
 

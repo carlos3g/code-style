@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/carlos3g/code-style/compare/create-config-v0.2.0...create-config-v0.2.1) (2026-11-30)
+
+
+### Refactors
+
+* **create-config:** split the cli logic from the binary ([de8ae1d](https://github.com/carlos3g/code-style/commit/de8ae1d674d83ece1d48113b2bb89d97119e49f3))
+
 ## [0.2.0](https://github.com/carlos3g/code-style/compare/create-config-v0.1.0...create-config-v0.2.0) (2026-11-29)
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/carlos3g/code-style/compare/eslint-config-v0.3.0...eslint-config-v0.3.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **eslint-config:** keep jest/unbound-method off js test files ([c3052ba](https://github.com/carlos3g/code-style/commit/c3052ba12a00fdea0569260896e185e8537d058b))
+* **eslint-config:** stop flagging idiomatic jest tests of nest apps ([c2985bb](https://github.com/carlos3g/code-style/commit/c2985bb8ee84c08c5823f0b54e7a1698a4ee53c4))
+
 ## [0.3.0](https://github.com/carlos3g/code-style/compare/eslint-config-v0.2.1...eslint-config-v0.3.0) (2026-11-29)
 
 
