@@ -174,5 +174,5 @@ Driven by **release-please** + **Conventional Commits**, in manifest
   `CLAUDE.md` are dev-only and never published.
 - `nest` bundles the `jest` preset; `expo` bundles `testing-library` but **not**
   `jest`.
-- Node: `.nvmrc` is `lts/jod` (22); packages support Node ≥ 20; CI tests on
-  20 and 22; the publish job runs on 24.
+- Node: `.nvmrc` is `lts/krypton` (24); packages support Node ≥ 20; CI tests on
+  20, 22 and 24; the publish job runs on 24.

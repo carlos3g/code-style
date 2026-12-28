@@ -82,7 +82,7 @@ describe('scaffolding', () => {
     assert.equal(readFileSync(project.path('.nvmrc'), 'utf8'), 'custom\n', 'existing file is preserved');
 
     runCli(project.dir, ['--stack', 'node', '--force']);
-    assert.equal(readFileSync(project.path('.nvmrc'), 'utf8'), 'lts/jod\n', '--force overwrites');
+    assert.equal(readFileSync(project.path('.nvmrc'), 'utf8'), 'lts/krypton\n', '--force overwrites');
   });
 
   it('refuses to run without a package.json', (t) => {

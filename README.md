@@ -43,7 +43,7 @@ versioned together in this monorepo.
 ## Base stack
 
 - **Language:** TypeScript (`strict: true`, `noImplicitAny`, `strictNullChecks`)
-- **Runtime:** Node.js LTS (`lts/jod` via `.nvmrc`)
+- **Runtime:** Node.js LTS (`lts/krypton` via `.nvmrc`)
 - **Package manager:** Yarn 4 (Berry) with `nodeLinker: node-modules`
 - **Monorepo:** [Turborepo](https://turbo.build/) + workspaces (`apps/*`, `packages/*`)
 - **Backend:** [NestJS](https://nestjs.com/) + [Prisma](https://www.prisma.io/) + PostgreSQL

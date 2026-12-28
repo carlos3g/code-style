@@ -113,7 +113,7 @@ export function configFiles(/** @type {Stack} */ stack) {
     'eslint.config.mjs': `// @ts-check\nimport config from '@carlos3g/eslint-config/${stack.eslintPreset}';\n\nexport default config;\n`,
     'tsconfig.json': json(stack.tsconfig),
     '.editorconfig': EDITORCONFIG,
-    '.nvmrc': 'lts/jod\n',
+    '.nvmrc': 'lts/krypton\n',
     '.commitlintrc.json': json({ extends: ['@carlos3g/commitlint-config'] }),
     '.lintstagedrc.json': json({
       '*.{js,mjs,cjs,ts,tsx}': ['prettier --write', 'eslint --fix'],

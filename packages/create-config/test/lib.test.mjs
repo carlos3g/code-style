@@ -120,7 +120,7 @@ describe('run', () => {
     t.after(project.cleanup);
     writeFileSync(project.path('.nvmrc'), 'custom\n');
     await run(['-f', 'node'], fakeIo(project.dir).io);
-    assert.equal(readFileSync(project.path('.nvmrc'), 'utf8'), 'lts/jod\n');
+    assert.equal(readFileSync(project.path('.nvmrc'), 'utf8'), 'lts/krypton\n');
   });
 
   it('prints help and touches nothing', async (t) => {
