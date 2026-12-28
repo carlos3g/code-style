@@ -51,9 +51,7 @@ export default defineConfig(
   base,
   jest,
   {
-    rules: {
-      /* project overrides */
-    },
+    rules: {/* project overrides */},
   },
   prettier
 );
