@@ -22,8 +22,10 @@ export class HttpClientService {
     if (!response.ok) {
       throw new Error(`HTTP ${String(response.status)} on ${path}`);
     }
+    // A `void` endpoint answers with an empty body, which `response.json()` rejects.
+    const body = await response.text();
     // Validating payloads belongs at this edge (e.g. with zod); the example trusts the API.
-    return (await response.json()) as T;
+    return (body === '' ? undefined : JSON.parse(body)) as T;
   }
 }
 

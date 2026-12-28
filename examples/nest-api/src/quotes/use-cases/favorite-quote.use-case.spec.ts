@@ -4,7 +4,7 @@ import { FavoriteQuoteUseCase } from '@app/quotes/use-cases/favorite-quote.use-c
 
 /** Unit test: the use case against a mocked repository contract — no database. */
 
-const quote: Quote = { id: 7, uuid: '6f9619ff-8b86-d011-b42d-00cf4fc964ff', text: 'Stay hungry.', author: 'Brand' };
+const quote: Quote = { id: 7, uuid: '6f9619ff-8b86-4011-b42d-00cf4fc964ff', text: 'Stay hungry.', author: 'Brand' };
 
 const makeRepository = (): jest.Mocked<QuoteRepositoryContract> => ({
   findUniqueOrThrow: jest.fn().mockResolvedValue(quote),

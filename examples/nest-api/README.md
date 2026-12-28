@@ -6,7 +6,7 @@ this monorepo (`workspace:*`):
 - ESLint via `@carlos3g/eslint-config/nest`
 - TypeScript via `@carlos3g/tsconfig/nestjs.json`
 
-It is **not published**. CI type-checks (`tsc --noEmit`) and lints it on every
+It is **not published**. CI type-checks (`tsc --noEmit`), lints and tests it on every
 push, so the conventions documented in the [root README](../../README.md) —
 the repository pattern, one use case per feature, thin controllers, DTO naming —
 stay real, compiled code instead of snippets that quietly rot.
@@ -14,6 +14,7 @@ stay real, compiled code instead of snippets that quietly rot.
 ```bash
 yarn workspace @examples/nest-api check   # tsc --noEmit
 yarn workspace @examples/nest-api lint    # eslint .
+yarn workspace @examples/nest-api test    # jest
 ```
 
 The `src/quotes/` feature mirrors the module layout from the root README:
@@ -27,5 +28,6 @@ layer with real `jest` and `supertest` types:
 - an `*.e2e-spec.ts` next to the controller, driving the module over HTTP;
 - the test server bootstrap under `test/`, imported via the `@test/*` alias.
 
-The tests are linted and type-checked, not run — running them needs a
-database and a TS transform, which are out of scope for a config fixture.
+The tests run in CI too, against the in-memory repository — a real service would
+point the e2e specs at Postgres. `src/configure-app.ts` holds the global
+`ValidationPipe` and the URI versioning, shared by `main.ts` and the test server.

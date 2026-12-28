@@ -12,7 +12,7 @@ export class InMemoryQuoteRepository extends QuoteRepositoryContract {
   private readonly quotes: readonly Quote[] = [
     {
       id: 1,
-      uuid: '6f9619ff-8b86-d011-b42d-00cf4fc964ff',
+      uuid: '6f9619ff-8b86-4011-b42d-00cf4fc964ff',
       text: 'Stay hungry, stay foolish.',
       author: 'Stewart Brand',
     },

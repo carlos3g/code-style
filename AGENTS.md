@@ -39,9 +39,9 @@ its own independently-versioned npm package.
   rules.
 - Composition order is law: `base → stack rules → add-ons → untyped-files → prettier`.
 - `react-core.mjs` and `untyped-files.mjs` are **internal** building blocks, not
-  public subpaths. `react-core` holds the React rules shared by `react`, `next`
-  and `expo`. `untyped-files` lints JS files and root `*.config.ts` without type
-  information; each preset re-applies it after its own rules, because a later
+  public subpaths. `react-core` holds the React and TanStack Query rules shared by
+  `react`, `next` and `expo`. `untyped-files` lints JS files and root
+  `*.config.ts` without type information; each preset re-applies it after its own rules, because a later
   block that re-enables a type-aware rule crashes on those files.
 - Every preset is ESM (`.mjs`) and starts with `// @ts-check`.
 
@@ -127,7 +127,7 @@ guard**: idiomatic code following `README.md` must pass the presets with zero
 messages and no disable comments.
 
 - `examples/nest-api` — the NestJS patterns, plus unit and e2e specs (jest
-  layer, real `jest`/`supertest` types).
+  layer, real `jest`/`supertest` types). `yarn test` runs them.
 - `examples/react-app` — the frontend patterns with real React and TanStack
   Query types (`react` preset, `vite-react.json`).
 

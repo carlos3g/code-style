@@ -7,10 +7,13 @@
   "author": "carlos3g",
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.json",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "jest"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "reflect-metadata": "^0.2.2",
@@ -19,7 +22,6 @@
   "devDependencies": {
     "@carlos3g/eslint-config": "workspace:*",
     "@carlos3g/tsconfig": "workspace:*",
-    "@nestjs/core": "^11.0.0",
     "@nestjs/testing": "^11.0.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.19.5",
@@ -27,6 +29,21 @@
     "eslint": "^9.39.5",
     "jest": "^30.5.2",
     "supertest": "^7.3.2",
+    "ts-jest": "^29.4.0",
     "typescript": "~6.0.3"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testRegex": "\\.(spec|e2e-spec)\\.ts$",
+    "transform": {
+      "\\.ts$": "ts-jest"
+    },
+    "moduleNameMapper": {
+      "^@app/(.*)$": "<rootDir>/src/$1",
+      "^@test/(.*)$": "<rootDir>/test/$1"
+    },
+    "setupFiles": [
+      "reflect-metadata"
+    ]
   }
 }
