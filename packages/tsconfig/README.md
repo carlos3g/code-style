@@ -33,7 +33,8 @@ Point your `tsconfig.json` at the variant that matches the stack:
 | `vite-react.json`   | `@carlos3g/tsconfig/vite-react.json`   | Vite + React (web) apps.                               |
 | `react-native.json` | `@carlos3g/tsconfig/react-native.json` | Expo / React Native apps.                              |
 
-`base.json` enables `strict` plus `isolatedModules`, `esModuleInterop`,
+`base.json` enables `strict` plus `noUncheckedIndexedAccess` (`items[0]` may be
+`undefined`), `isolatedModules`, `esModuleInterop`,
 `forceConsistentCasingInFileNames`, `noFallthroughCasesInSwitch` and
 `moduleDetection: force`. It deliberately leaves `target`, `module` and `lib` to
 the stack variants. `nestjs.json` uses `nodenext` resolution, so it emits

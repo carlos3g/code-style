@@ -49,6 +49,15 @@ describe('base.json', () => {
     assert.equal(result.ok, false);
     assert.match(result.output, /TS18048|TS2532/);
   });
+
+  it('types an indexed access as possibly undefined (noUncheckedIndexedAccess)', () => {
+    const result = compile({
+      variant: 'base',
+      files: { 'probe.ts': 'export const first = (names: string[]): string => names[0];\n' },
+    });
+    assert.equal(result.ok, false);
+    assert.match(result.output, /TS2322/);
+  });
 });
 
 describe('nestjs.json', () => {

@@ -8,6 +8,7 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
+    "noUncheckedIndexedAccess": true,
     "preserveConstEnums": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
@@ -37,6 +38,7 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
+    "noUncheckedIndexedAccess": true,
     "preserveConstEnums": true,
     "removeComments": true,
     "resolveJsonModule": true,
@@ -75,6 +77,7 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
+    "noUncheckedIndexedAccess": true,
     "plugins": [
       {
         "name": "next"
@@ -111,6 +114,7 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
+    "noUncheckedIndexedAccess": true,
     "preserveConstEnums": true,
     "resolveJsonModule": true,
     "resolvePackageJsonExports": true,
@@ -140,6 +144,7 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
+    "noUncheckedIndexedAccess": true,
     "preserveConstEnums": true,
     "resolveJsonModule": true,
     "resolvePackageJsonExports": true,
@@ -173,6 +178,7 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
+    "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true,
     "preserveConstEnums": true,
     "resolveJsonModule": true,
