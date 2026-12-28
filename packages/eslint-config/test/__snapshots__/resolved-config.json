@@ -913,6 +913,37 @@
     "pages/index.tsx": "same as baseline",
     "src/__tests__/feature.ts": {
       "rulesAdded": {
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
+        "jest/no-alias-methods": "error",
+        "jest/no-commented-out-tests": "warn",
+        "jest/no-conditional-expect": "error",
+        "jest/no-deprecated-functions": "error",
+        "jest/no-disabled-tests": "warn",
+        "jest/no-done-callback": "error",
+        "jest/no-export": "error",
+        "jest/no-focused-tests": "error",
+        "jest/no-identical-title": "error",
+        "jest/no-interpolation-in-snapshots": "error",
+        "jest/no-jasmine-globals": "error",
+        "jest/no-mocks-import": "error",
+        "jest/no-standalone-expect": "error",
+        "jest/no-test-prefixes": "error",
+        "jest/prefer-to-be": "error",
+        "jest/prefer-to-contain": "error",
+        "jest/prefer-to-have-length": "error",
+        "jest/unbound-method": "error",
+        "jest/valid-describe-callback": "error",
+        "jest/valid-expect": "error",
+        "jest/valid-expect-in-promise": "error",
+        "jest/valid-title": "error",
         "testing-library/await-async-events": [
           "error",
           {
@@ -950,7 +981,11 @@
         "testing-library/prefer-query-by-disappearance": "error",
         "testing-library/prefer-screen-queries": "error",
         "testing-library/render-result-naming-convention": "error"
-      }
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
     },
     "src/app/screen.tsx": {
       "rulesRemoved": [
@@ -958,9 +993,78 @@
       ]
     },
     "src/component.tsx": "same as baseline",
-    "src/feature.e2e-spec.ts": "same as baseline",
+    "src/feature.e2e-spec.ts": {
+      "rulesAdded": {
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
+        "jest/no-alias-methods": "error",
+        "jest/no-commented-out-tests": "warn",
+        "jest/no-conditional-expect": "error",
+        "jest/no-deprecated-functions": "error",
+        "jest/no-disabled-tests": "warn",
+        "jest/no-done-callback": "error",
+        "jest/no-export": "error",
+        "jest/no-focused-tests": "error",
+        "jest/no-identical-title": "error",
+        "jest/no-interpolation-in-snapshots": "error",
+        "jest/no-jasmine-globals": "error",
+        "jest/no-mocks-import": "error",
+        "jest/no-standalone-expect": "error",
+        "jest/no-test-prefixes": "error",
+        "jest/prefer-to-be": "error",
+        "jest/prefer-to-contain": "error",
+        "jest/prefer-to-have-length": "error",
+        "jest/unbound-method": "error",
+        "jest/valid-describe-callback": "error",
+        "jest/valid-expect": "error",
+        "jest/valid-expect-in-promise": "error",
+        "jest/valid-title": "error"
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
+    },
     "src/feature.spec.ts": {
       "rulesAdded": {
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
+        "jest/no-alias-methods": "error",
+        "jest/no-commented-out-tests": "warn",
+        "jest/no-conditional-expect": "error",
+        "jest/no-deprecated-functions": "error",
+        "jest/no-disabled-tests": "warn",
+        "jest/no-done-callback": "error",
+        "jest/no-export": "error",
+        "jest/no-focused-tests": "error",
+        "jest/no-identical-title": "error",
+        "jest/no-interpolation-in-snapshots": "error",
+        "jest/no-jasmine-globals": "error",
+        "jest/no-mocks-import": "error",
+        "jest/no-standalone-expect": "error",
+        "jest/no-test-prefixes": "error",
+        "jest/prefer-to-be": "error",
+        "jest/prefer-to-contain": "error",
+        "jest/prefer-to-have-length": "error",
+        "jest/unbound-method": "error",
+        "jest/valid-describe-callback": "error",
+        "jest/valid-expect": "error",
+        "jest/valid-expect-in-promise": "error",
+        "jest/valid-title": "error",
         "testing-library/await-async-events": [
           "error",
           {
@@ -998,10 +1102,45 @@
         "testing-library/prefer-query-by-disappearance": "error",
         "testing-library/prefer-screen-queries": "error",
         "testing-library/render-result-naming-convention": "error"
-      }
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
     },
     "src/feature.test.tsx": {
       "rulesAdded": {
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
+        "jest/no-alias-methods": "error",
+        "jest/no-commented-out-tests": "warn",
+        "jest/no-conditional-expect": "error",
+        "jest/no-deprecated-functions": "error",
+        "jest/no-disabled-tests": "warn",
+        "jest/no-done-callback": "error",
+        "jest/no-export": "error",
+        "jest/no-focused-tests": "error",
+        "jest/no-identical-title": "error",
+        "jest/no-interpolation-in-snapshots": "error",
+        "jest/no-jasmine-globals": "error",
+        "jest/no-mocks-import": "error",
+        "jest/no-standalone-expect": "error",
+        "jest/no-test-prefixes": "error",
+        "jest/prefer-to-be": "error",
+        "jest/prefer-to-contain": "error",
+        "jest/prefer-to-have-length": "error",
+        "jest/unbound-method": "error",
+        "jest/valid-describe-callback": "error",
+        "jest/valid-expect": "error",
+        "jest/valid-expect-in-promise": "error",
+        "jest/valid-title": "error",
         "testing-library/await-async-events": [
           "error",
           {
@@ -1039,7 +1178,11 @@
         "testing-library/prefer-query-by-disappearance": "error",
         "testing-library/prefer-screen-queries": "error",
         "testing-library/render-result-naming-convention": "error"
-      }
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
     },
     "src/module.ts": {
       "parserOptions": {
@@ -1568,7 +1711,45 @@
         "prefer-spread"
       ]
     },
-    "test/helpers.ts": "same as baseline",
+    "test/helpers.ts": {
+      "rulesAdded": {
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
+        "jest/no-alias-methods": "error",
+        "jest/no-commented-out-tests": "warn",
+        "jest/no-conditional-expect": "error",
+        "jest/no-deprecated-functions": "error",
+        "jest/no-disabled-tests": "warn",
+        "jest/no-done-callback": "error",
+        "jest/no-export": "error",
+        "jest/no-focused-tests": "error",
+        "jest/no-identical-title": "error",
+        "jest/no-interpolation-in-snapshots": "error",
+        "jest/no-jasmine-globals": "error",
+        "jest/no-mocks-import": "error",
+        "jest/no-standalone-expect": "error",
+        "jest/no-test-prefixes": "error",
+        "jest/prefer-to-be": "error",
+        "jest/prefer-to-contain": "error",
+        "jest/prefer-to-have-length": "error",
+        "jest/unbound-method": "error",
+        "jest/valid-describe-callback": "error",
+        "jest/valid-expect": "error",
+        "jest/valid-expect-in-promise": "error",
+        "jest/valid-title": "error"
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
+    },
     "test/setup.mjs": {
       "parserOptions": {
         "ecmaFeatures": {
@@ -1586,6 +1767,36 @@
             "allowImplicit": false
           }
         ],
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "request.**.expect"
+            ]
+          }
+        ],
+        "jest/no-alias-methods": "error",
+        "jest/no-commented-out-tests": "warn",
+        "jest/no-conditional-expect": "error",
+        "jest/no-deprecated-functions": "error",
+        "jest/no-disabled-tests": "warn",
+        "jest/no-done-callback": "error",
+        "jest/no-export": "error",
+        "jest/no-focused-tests": "error",
+        "jest/no-identical-title": "error",
+        "jest/no-interpolation-in-snapshots": "error",
+        "jest/no-jasmine-globals": "error",
+        "jest/no-mocks-import": "error",
+        "jest/no-standalone-expect": "error",
+        "jest/no-test-prefixes": "error",
+        "jest/prefer-to-be": "error",
+        "jest/prefer-to-contain": "error",
+        "jest/prefer-to-have-length": "error",
+        "jest/valid-describe-callback": "error",
+        "jest/valid-expect": "error",
+        "jest/valid-expect-in-promise": "error",
+        "jest/valid-title": "error",
         "no-class-assign": "error",
         "no-const-assign": "error",
         "no-dupe-args": "error",
@@ -2807,7 +3018,116 @@
         "react/function-component-definition"
       ]
     },
-    "src/__tests__/feature.ts": "same as baseline",
+    "src/__tests__/feature.ts": {
+      "rulesAdded": {
+        "testing-library/await-async-events": [
+          "error",
+          {
+            "eventModule": "userEvent"
+          }
+        ],
+        "testing-library/await-async-queries": "error",
+        "testing-library/await-async-utils": "error",
+        "testing-library/no-await-sync-events": [
+          "error",
+          {
+            "eventModules": [
+              "fire-event"
+            ]
+          }
+        ],
+        "testing-library/no-await-sync-queries": "error",
+        "testing-library/no-container": "error",
+        "testing-library/no-debugging-utils": "warn",
+        "testing-library/no-dom-import": [
+          "error",
+          "react"
+        ],
+        "testing-library/no-global-regexp-flag-in-query": "error",
+        "testing-library/no-manual-cleanup": "error",
+        "testing-library/no-node-access": "error",
+        "testing-library/no-promise-in-fire-event": "error",
+        "testing-library/no-render-in-lifecycle": "error",
+        "testing-library/no-unnecessary-act": "error",
+        "testing-library/no-wait-for-multiple-assertions": "error",
+        "testing-library/no-wait-for-side-effects": "error",
+        "testing-library/no-wait-for-snapshot": "error",
+        "testing-library/prefer-find-by": "error",
+        "testing-library/prefer-presence-queries": "error",
+        "testing-library/prefer-query-by-disappearance": "error",
+        "testing-library/prefer-screen-queries": "error",
+        "testing-library/render-result-naming-convention": "error",
+        "vitest/expect-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": [],
+            "assertFunctionNames": [
+              "expect",
+              "assert"
+            ]
+          }
+        ],
+        "vitest/no-commented-out-tests": "error",
+        "vitest/no-conditional-expect": [
+          "error",
+          {
+            "expectAssertions": false
+          }
+        ],
+        "vitest/no-disabled-tests": "warn",
+        "vitest/no-focused-tests": [
+          "error",
+          {
+            "fixable": true
+          }
+        ],
+        "vitest/no-identical-title": "error",
+        "vitest/no-import-node-test": "error",
+        "vitest/no-interpolation-in-snapshots": "error",
+        "vitest/no-mocks-import": "error",
+        "vitest/no-standalone-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": []
+          }
+        ],
+        "vitest/no-unneeded-async-expect-function": "error",
+        "vitest/prefer-called-exactly-once-with": "error",
+        "vitest/require-local-test-context-for-concurrent-snapshots": "error",
+        "vitest/unbound-method": [
+          "error",
+          {
+            "ignoreStatic": false
+          }
+        ],
+        "vitest/valid-describe-callback": "error",
+        "vitest/valid-expect": [
+          "error",
+          {
+            "alwaysAwait": false,
+            "asyncMatchers": [
+              "toReject",
+              "toResolve"
+            ],
+            "maxArgs": 1,
+            "minArgs": 1
+          }
+        ],
+        "vitest/valid-expect-in-promise": "error",
+        "vitest/valid-title": [
+          "error",
+          {
+            "allowArguments": false,
+            "disallowedWords": [],
+            "ignoreTypeOfDescribeName": false
+          }
+        ]
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
+    },
     "src/app/screen.tsx": {
       "rulesRemoved": [
         "react/function-component-definition"
@@ -2815,8 +3135,226 @@
     },
     "src/component.tsx": "same as baseline",
     "src/feature.e2e-spec.ts": "same as baseline",
-    "src/feature.spec.ts": "same as baseline",
-    "src/feature.test.tsx": "same as baseline",
+    "src/feature.spec.ts": {
+      "rulesAdded": {
+        "testing-library/await-async-events": [
+          "error",
+          {
+            "eventModule": "userEvent"
+          }
+        ],
+        "testing-library/await-async-queries": "error",
+        "testing-library/await-async-utils": "error",
+        "testing-library/no-await-sync-events": [
+          "error",
+          {
+            "eventModules": [
+              "fire-event"
+            ]
+          }
+        ],
+        "testing-library/no-await-sync-queries": "error",
+        "testing-library/no-container": "error",
+        "testing-library/no-debugging-utils": "warn",
+        "testing-library/no-dom-import": [
+          "error",
+          "react"
+        ],
+        "testing-library/no-global-regexp-flag-in-query": "error",
+        "testing-library/no-manual-cleanup": "error",
+        "testing-library/no-node-access": "error",
+        "testing-library/no-promise-in-fire-event": "error",
+        "testing-library/no-render-in-lifecycle": "error",
+        "testing-library/no-unnecessary-act": "error",
+        "testing-library/no-wait-for-multiple-assertions": "error",
+        "testing-library/no-wait-for-side-effects": "error",
+        "testing-library/no-wait-for-snapshot": "error",
+        "testing-library/prefer-find-by": "error",
+        "testing-library/prefer-presence-queries": "error",
+        "testing-library/prefer-query-by-disappearance": "error",
+        "testing-library/prefer-screen-queries": "error",
+        "testing-library/render-result-naming-convention": "error",
+        "vitest/expect-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": [],
+            "assertFunctionNames": [
+              "expect",
+              "assert"
+            ]
+          }
+        ],
+        "vitest/no-commented-out-tests": "error",
+        "vitest/no-conditional-expect": [
+          "error",
+          {
+            "expectAssertions": false
+          }
+        ],
+        "vitest/no-disabled-tests": "warn",
+        "vitest/no-focused-tests": [
+          "error",
+          {
+            "fixable": true
+          }
+        ],
+        "vitest/no-identical-title": "error",
+        "vitest/no-import-node-test": "error",
+        "vitest/no-interpolation-in-snapshots": "error",
+        "vitest/no-mocks-import": "error",
+        "vitest/no-standalone-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": []
+          }
+        ],
+        "vitest/no-unneeded-async-expect-function": "error",
+        "vitest/prefer-called-exactly-once-with": "error",
+        "vitest/require-local-test-context-for-concurrent-snapshots": "error",
+        "vitest/unbound-method": [
+          "error",
+          {
+            "ignoreStatic": false
+          }
+        ],
+        "vitest/valid-describe-callback": "error",
+        "vitest/valid-expect": [
+          "error",
+          {
+            "alwaysAwait": false,
+            "asyncMatchers": [
+              "toReject",
+              "toResolve"
+            ],
+            "maxArgs": 1,
+            "minArgs": 1
+          }
+        ],
+        "vitest/valid-expect-in-promise": "error",
+        "vitest/valid-title": [
+          "error",
+          {
+            "allowArguments": false,
+            "disallowedWords": [],
+            "ignoreTypeOfDescribeName": false
+          }
+        ]
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
+    },
+    "src/feature.test.tsx": {
+      "rulesAdded": {
+        "testing-library/await-async-events": [
+          "error",
+          {
+            "eventModule": "userEvent"
+          }
+        ],
+        "testing-library/await-async-queries": "error",
+        "testing-library/await-async-utils": "error",
+        "testing-library/no-await-sync-events": [
+          "error",
+          {
+            "eventModules": [
+              "fire-event"
+            ]
+          }
+        ],
+        "testing-library/no-await-sync-queries": "error",
+        "testing-library/no-container": "error",
+        "testing-library/no-debugging-utils": "warn",
+        "testing-library/no-dom-import": [
+          "error",
+          "react"
+        ],
+        "testing-library/no-global-regexp-flag-in-query": "error",
+        "testing-library/no-manual-cleanup": "error",
+        "testing-library/no-node-access": "error",
+        "testing-library/no-promise-in-fire-event": "error",
+        "testing-library/no-render-in-lifecycle": "error",
+        "testing-library/no-unnecessary-act": "error",
+        "testing-library/no-wait-for-multiple-assertions": "error",
+        "testing-library/no-wait-for-side-effects": "error",
+        "testing-library/no-wait-for-snapshot": "error",
+        "testing-library/prefer-find-by": "error",
+        "testing-library/prefer-presence-queries": "error",
+        "testing-library/prefer-query-by-disappearance": "error",
+        "testing-library/prefer-screen-queries": "error",
+        "testing-library/render-result-naming-convention": "error",
+        "vitest/expect-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": [],
+            "assertFunctionNames": [
+              "expect",
+              "assert"
+            ]
+          }
+        ],
+        "vitest/no-commented-out-tests": "error",
+        "vitest/no-conditional-expect": [
+          "error",
+          {
+            "expectAssertions": false
+          }
+        ],
+        "vitest/no-disabled-tests": "warn",
+        "vitest/no-focused-tests": [
+          "error",
+          {
+            "fixable": true
+          }
+        ],
+        "vitest/no-identical-title": "error",
+        "vitest/no-import-node-test": "error",
+        "vitest/no-interpolation-in-snapshots": "error",
+        "vitest/no-mocks-import": "error",
+        "vitest/no-standalone-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": []
+          }
+        ],
+        "vitest/no-unneeded-async-expect-function": "error",
+        "vitest/prefer-called-exactly-once-with": "error",
+        "vitest/require-local-test-context-for-concurrent-snapshots": "error",
+        "vitest/unbound-method": [
+          "error",
+          {
+            "ignoreStatic": false
+          }
+        ],
+        "vitest/valid-describe-callback": "error",
+        "vitest/valid-expect": [
+          "error",
+          {
+            "alwaysAwait": false,
+            "asyncMatchers": [
+              "toReject",
+              "toResolve"
+            ],
+            "maxArgs": 1,
+            "minArgs": 1
+          }
+        ],
+        "vitest/valid-expect-in-promise": "error",
+        "vitest/valid-title": [
+          "error",
+          {
+            "allowArguments": false,
+            "disallowedWords": [],
+            "ignoreTypeOfDescribeName": false
+          }
+        ]
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
+    },
     "src/module.ts": {
       "parserOptions": {
         "ecmaFeatures": {
@@ -3728,12 +4266,339 @@
       ]
     },
     "pages/index.tsx": "same as baseline",
-    "src/__tests__/feature.ts": "same as baseline",
+    "src/__tests__/feature.ts": {
+      "rulesAdded": {
+        "testing-library/await-async-events": [
+          "error",
+          {
+            "eventModule": "userEvent"
+          }
+        ],
+        "testing-library/await-async-queries": "error",
+        "testing-library/await-async-utils": "error",
+        "testing-library/no-await-sync-events": [
+          "error",
+          {
+            "eventModules": [
+              "fire-event"
+            ]
+          }
+        ],
+        "testing-library/no-await-sync-queries": "error",
+        "testing-library/no-container": "error",
+        "testing-library/no-debugging-utils": "warn",
+        "testing-library/no-dom-import": [
+          "error",
+          "react"
+        ],
+        "testing-library/no-global-regexp-flag-in-query": "error",
+        "testing-library/no-manual-cleanup": "error",
+        "testing-library/no-node-access": "error",
+        "testing-library/no-promise-in-fire-event": "error",
+        "testing-library/no-render-in-lifecycle": "error",
+        "testing-library/no-unnecessary-act": "error",
+        "testing-library/no-wait-for-multiple-assertions": "error",
+        "testing-library/no-wait-for-side-effects": "error",
+        "testing-library/no-wait-for-snapshot": "error",
+        "testing-library/prefer-find-by": "error",
+        "testing-library/prefer-presence-queries": "error",
+        "testing-library/prefer-query-by-disappearance": "error",
+        "testing-library/prefer-screen-queries": "error",
+        "testing-library/render-result-naming-convention": "error",
+        "vitest/expect-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": [],
+            "assertFunctionNames": [
+              "expect",
+              "assert"
+            ]
+          }
+        ],
+        "vitest/no-commented-out-tests": "error",
+        "vitest/no-conditional-expect": [
+          "error",
+          {
+            "expectAssertions": false
+          }
+        ],
+        "vitest/no-disabled-tests": "warn",
+        "vitest/no-focused-tests": [
+          "error",
+          {
+            "fixable": true
+          }
+        ],
+        "vitest/no-identical-title": "error",
+        "vitest/no-import-node-test": "error",
+        "vitest/no-interpolation-in-snapshots": "error",
+        "vitest/no-mocks-import": "error",
+        "vitest/no-standalone-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": []
+          }
+        ],
+        "vitest/no-unneeded-async-expect-function": "error",
+        "vitest/prefer-called-exactly-once-with": "error",
+        "vitest/require-local-test-context-for-concurrent-snapshots": "error",
+        "vitest/unbound-method": [
+          "error",
+          {
+            "ignoreStatic": false
+          }
+        ],
+        "vitest/valid-describe-callback": "error",
+        "vitest/valid-expect": [
+          "error",
+          {
+            "alwaysAwait": false,
+            "asyncMatchers": [
+              "toReject",
+              "toResolve"
+            ],
+            "maxArgs": 1,
+            "minArgs": 1
+          }
+        ],
+        "vitest/valid-expect-in-promise": "error",
+        "vitest/valid-title": [
+          "error",
+          {
+            "allowArguments": false,
+            "disallowedWords": [],
+            "ignoreTypeOfDescribeName": false
+          }
+        ]
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
+    },
     "src/app/screen.tsx": "same as baseline",
     "src/component.tsx": "same as baseline",
     "src/feature.e2e-spec.ts": "same as baseline",
-    "src/feature.spec.ts": "same as baseline",
-    "src/feature.test.tsx": "same as baseline",
+    "src/feature.spec.ts": {
+      "rulesAdded": {
+        "testing-library/await-async-events": [
+          "error",
+          {
+            "eventModule": "userEvent"
+          }
+        ],
+        "testing-library/await-async-queries": "error",
+        "testing-library/await-async-utils": "error",
+        "testing-library/no-await-sync-events": [
+          "error",
+          {
+            "eventModules": [
+              "fire-event"
+            ]
+          }
+        ],
+        "testing-library/no-await-sync-queries": "error",
+        "testing-library/no-container": "error",
+        "testing-library/no-debugging-utils": "warn",
+        "testing-library/no-dom-import": [
+          "error",
+          "react"
+        ],
+        "testing-library/no-global-regexp-flag-in-query": "error",
+        "testing-library/no-manual-cleanup": "error",
+        "testing-library/no-node-access": "error",
+        "testing-library/no-promise-in-fire-event": "error",
+        "testing-library/no-render-in-lifecycle": "error",
+        "testing-library/no-unnecessary-act": "error",
+        "testing-library/no-wait-for-multiple-assertions": "error",
+        "testing-library/no-wait-for-side-effects": "error",
+        "testing-library/no-wait-for-snapshot": "error",
+        "testing-library/prefer-find-by": "error",
+        "testing-library/prefer-presence-queries": "error",
+        "testing-library/prefer-query-by-disappearance": "error",
+        "testing-library/prefer-screen-queries": "error",
+        "testing-library/render-result-naming-convention": "error",
+        "vitest/expect-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": [],
+            "assertFunctionNames": [
+              "expect",
+              "assert"
+            ]
+          }
+        ],
+        "vitest/no-commented-out-tests": "error",
+        "vitest/no-conditional-expect": [
+          "error",
+          {
+            "expectAssertions": false
+          }
+        ],
+        "vitest/no-disabled-tests": "warn",
+        "vitest/no-focused-tests": [
+          "error",
+          {
+            "fixable": true
+          }
+        ],
+        "vitest/no-identical-title": "error",
+        "vitest/no-import-node-test": "error",
+        "vitest/no-interpolation-in-snapshots": "error",
+        "vitest/no-mocks-import": "error",
+        "vitest/no-standalone-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": []
+          }
+        ],
+        "vitest/no-unneeded-async-expect-function": "error",
+        "vitest/prefer-called-exactly-once-with": "error",
+        "vitest/require-local-test-context-for-concurrent-snapshots": "error",
+        "vitest/unbound-method": [
+          "error",
+          {
+            "ignoreStatic": false
+          }
+        ],
+        "vitest/valid-describe-callback": "error",
+        "vitest/valid-expect": [
+          "error",
+          {
+            "alwaysAwait": false,
+            "asyncMatchers": [
+              "toReject",
+              "toResolve"
+            ],
+            "maxArgs": 1,
+            "minArgs": 1
+          }
+        ],
+        "vitest/valid-expect-in-promise": "error",
+        "vitest/valid-title": [
+          "error",
+          {
+            "allowArguments": false,
+            "disallowedWords": [],
+            "ignoreTypeOfDescribeName": false
+          }
+        ]
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
+    },
+    "src/feature.test.tsx": {
+      "rulesAdded": {
+        "testing-library/await-async-events": [
+          "error",
+          {
+            "eventModule": "userEvent"
+          }
+        ],
+        "testing-library/await-async-queries": "error",
+        "testing-library/await-async-utils": "error",
+        "testing-library/no-await-sync-events": [
+          "error",
+          {
+            "eventModules": [
+              "fire-event"
+            ]
+          }
+        ],
+        "testing-library/no-await-sync-queries": "error",
+        "testing-library/no-container": "error",
+        "testing-library/no-debugging-utils": "warn",
+        "testing-library/no-dom-import": [
+          "error",
+          "react"
+        ],
+        "testing-library/no-global-regexp-flag-in-query": "error",
+        "testing-library/no-manual-cleanup": "error",
+        "testing-library/no-node-access": "error",
+        "testing-library/no-promise-in-fire-event": "error",
+        "testing-library/no-render-in-lifecycle": "error",
+        "testing-library/no-unnecessary-act": "error",
+        "testing-library/no-wait-for-multiple-assertions": "error",
+        "testing-library/no-wait-for-side-effects": "error",
+        "testing-library/no-wait-for-snapshot": "error",
+        "testing-library/prefer-find-by": "error",
+        "testing-library/prefer-presence-queries": "error",
+        "testing-library/prefer-query-by-disappearance": "error",
+        "testing-library/prefer-screen-queries": "error",
+        "testing-library/render-result-naming-convention": "error",
+        "vitest/expect-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": [],
+            "assertFunctionNames": [
+              "expect",
+              "assert"
+            ]
+          }
+        ],
+        "vitest/no-commented-out-tests": "error",
+        "vitest/no-conditional-expect": [
+          "error",
+          {
+            "expectAssertions": false
+          }
+        ],
+        "vitest/no-disabled-tests": "warn",
+        "vitest/no-focused-tests": [
+          "error",
+          {
+            "fixable": true
+          }
+        ],
+        "vitest/no-identical-title": "error",
+        "vitest/no-import-node-test": "error",
+        "vitest/no-interpolation-in-snapshots": "error",
+        "vitest/no-mocks-import": "error",
+        "vitest/no-standalone-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": []
+          }
+        ],
+        "vitest/no-unneeded-async-expect-function": "error",
+        "vitest/prefer-called-exactly-once-with": "error",
+        "vitest/require-local-test-context-for-concurrent-snapshots": "error",
+        "vitest/unbound-method": [
+          "error",
+          {
+            "ignoreStatic": false
+          }
+        ],
+        "vitest/valid-describe-callback": "error",
+        "vitest/valid-expect": [
+          "error",
+          {
+            "alwaysAwait": false,
+            "asyncMatchers": [
+              "toReject",
+              "toResolve"
+            ],
+            "maxArgs": 1,
+            "minArgs": 1
+          }
+        ],
+        "vitest/valid-expect-in-promise": "error",
+        "vitest/valid-title": [
+          "error",
+          {
+            "allowArguments": false,
+            "disallowedWords": [],
+            "ignoreTypeOfDescribeName": false
+          }
+        ]
+      },
+      "rulesRemoved": [
+        "@typescript-eslint/no-unsafe-class-instance-assignment",
+        "@typescript-eslint/unbound-method"
+      ]
+    },
     "src/module.ts": {
       "parserOptions": {
         "ecmaFeatures": {

@@ -1,14 +1,14 @@
 // @ts-check
 import { defineConfig } from 'eslint/config';
-import testingLibrary from 'eslint-plugin-testing-library';
 import base from './base.mjs';
 import reactCore from './react-core.mjs';
+import jestPreset from './jest.mjs';
 import untypedFiles from './untyped-files.mjs';
 import prettierPreset from './prettier.mjs';
 
 /**
  * Expo / React Native preset. Self-contained — base + react + hooks +
- * tanstack-query + testing-library + Prettier.
+ * tanstack-query + testing-library + jest + Prettier.
  *
  * Files under `app/` or `src/app/` are exempt from `function-component-definition`
  * because Expo Router enforces default exports for screens.
@@ -21,10 +21,7 @@ export default defineConfig(
     files: ['{src/,}app/**/*.tsx'],
     rules: { 'react/function-component-definition': 'off' },
   },
-  {
-    files: ['**/__tests__/**/*.[jt]s?(x)', '**/?(*.)+(spec|test).[jt]s?(x)'],
-    extends: [testingLibrary.configs['flat/react']],
-  },
+  jestPreset,
   untypedFiles,
   prettierPreset
 );

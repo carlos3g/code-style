@@ -3,12 +3,13 @@ import { defineConfig } from 'eslint/config';
 import tanstackQuery from '@tanstack/eslint-plugin-query';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
+import testingLibrary from 'eslint-plugin-testing-library';
 import globals from 'globals';
 
 /**
  * Internal building block shared by the `react`, `next` and `expo` presets —
- * not a public subpath. The React, react-hooks and TanStack Query rules live
- * here once so the stack presets cannot drift apart.
+ * not a public subpath. The React, react-hooks, TanStack Query and Testing
+ * Library rules live here once so the stack presets cannot drift apart.
  */
 export default defineConfig(
   {
@@ -46,5 +47,9 @@ export default defineConfig(
       '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: { attributes: false } }],
     },
   },
-  tanstackQuery.configs['flat/recommended']
+  tanstackQuery.configs['flat/recommended'],
+  {
+    files: ['**/__tests__/**/*.[jt]s?(x)', '**/?(*.)+(spec|test).[jt]s?(x)'],
+    extends: [testingLibrary.configs['flat/react']],
+  }
 );

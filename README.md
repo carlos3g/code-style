@@ -7,13 +7,13 @@ This repository documents the conventions I follow on personal and professional 
 The conventions below are published as composable `@carlos3g/*` config packages
 — install them instead of copy-pasting config between projects.
 
-| Package                                                       | What it gives you                                                                         |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [`@carlos3g/eslint-config`](./packages/eslint-config)         | ESLint flat-config presets — `base`, `nest`, `react`, `next`, `expo`, `jest`, `prettier`. |
-| [`@carlos3g/prettier-config`](./packages/prettier-config)     | The shared Prettier config.                                                               |
-| [`@carlos3g/tsconfig`](./packages/tsconfig)                   | `tsconfig` bases — `node`, `nestjs`, `next`, `vite-react`, `react-native`.                |
-| [`@carlos3g/commitlint-config`](./packages/commitlint-config) | The shared commitlint (Conventional Commits) config.                                      |
-| [`@carlos3g/create-config`](./packages/create-config)         | Scaffolds a new project onto all of the above in one command.                             |
+| Package                                                       | What it gives you                                                                                   |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [`@carlos3g/eslint-config`](./packages/eslint-config)         | ESLint flat-config presets — `base`, `nest`, `react`, `next`, `expo`, `jest`, `vitest`, `prettier`. |
+| [`@carlos3g/prettier-config`](./packages/prettier-config)     | The shared Prettier config.                                                                         |
+| [`@carlos3g/tsconfig`](./packages/tsconfig)                   | `tsconfig` bases — `node`, `nestjs`, `next`, `vite-react`, `react-native`.                          |
+| [`@carlos3g/commitlint-config`](./packages/commitlint-config) | The shared commitlint (Conventional Commits) config.                                                |
+| [`@carlos3g/create-config`](./packages/create-config)         | Scaffolds a new project onto all of the above in one command.                                       |
 
 The fastest way to apply this style to a project is the scaffolder — it writes
 every config file and wires `package.json`:
@@ -186,6 +186,17 @@ src/
 - **Components** are always `arrow function`s — no `React.FC`.
 - **i18n** via `react-i18next` — no hardcoded strings in UI.
 - **Toasts** standardized (`sonner-native`) for mutation errors.
+
+### Tests
+
+Compiled, linted and run in [`examples/react-app`](./examples/react-app) and
+[`examples/expo-app`](./examples/expo-app).
+
+- **Web (Vite, Next.js):** [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) on jsdom — it reuses the Vite config and needs no separate TypeScript transform.
+- **Mobile (Expo):** Jest with the `jest-expo` preset + React Native Testing Library — the setup Expo supports.
+- `*.test.ts(x)` next to the file under test. In Expo, never inside `app/`: Expo Router turns every file there into a route.
+- Stub the feature's service (`vi.spyOn(quoteService, 'favorite')`), not React Query or the HTTP client.
+- Query by role or text through `screen`, interact through `userEvent`, and assert what the user sees — not internal state.
 
 ## Git & commits
 

@@ -8,7 +8,7 @@ import { repoRoot, tempProject } from '../../../test-utils/index.mjs';
 export const srcDir = fileURLToPath(new URL('../src', import.meta.url));
 
 /** Public presets — one subpath export each. */
-export const presets = ['base', 'nest', 'expo', 'react', 'next', 'jest', 'prettier'];
+export const presets = ['base', 'nest', 'expo', 'react', 'next', 'jest', 'vitest', 'prettier'];
 
 /** Stack presets — the self-contained ones a consumer picks exactly one of. */
 export const stackPresets = ['base', 'nest', 'react', 'next', 'expo'];

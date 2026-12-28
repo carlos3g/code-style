@@ -1,0 +1,10 @@
+{
+  "extends": ["expo/tsconfig.base", "@carlos3g/tsconfig/react-native.json"],
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "types": ["jest"]
+  },
+  "include": ["src", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}

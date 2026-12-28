@@ -25,20 +25,21 @@ export default expo;
 
 Each preset is a flat-config array.
 
-| Subpath                            | Use for                                                    |
-| ---------------------------------- | ---------------------------------------------------------- |
-| `@carlos3g/eslint-config/base`     | Any TypeScript project — TS rules + sensible defaults      |
-| `@carlos3g/eslint-config/nest`     | NestJS APIs — base + jest layer + Prettier                 |
-| `@carlos3g/eslint-config/expo`     | Expo / React Native — base + react + tanstack-query + RTL  |
-| `@carlos3g/eslint-config/react`    | React (web) — base + react + tanstack-query + Prettier     |
-| `@carlos3g/eslint-config/next`     | Next.js — react preset + Next `core-web-vitals` rules      |
-| `@carlos3g/eslint-config/jest`     | Jest add-on for spec/e2e files                             |
-| `@carlos3g/eslint-config/prettier` | Prettier integration (always last when composing manually) |
+| Subpath                            | Use for                                                          |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| `@carlos3g/eslint-config/base`     | Any TypeScript project — TS rules + sensible defaults            |
+| `@carlos3g/eslint-config/nest`     | NestJS APIs — base + jest layer + Prettier                       |
+| `@carlos3g/eslint-config/expo`     | Expo / React Native — base + react + tanstack-query + RTL + jest |
+| `@carlos3g/eslint-config/react`    | React (web) — base + react + tanstack-query + RTL + vitest       |
+| `@carlos3g/eslint-config/next`     | Next.js — react preset + Next `core-web-vitals` rules            |
+| `@carlos3g/eslint-config/jest`     | Jest add-on for spec/e2e files                                   |
+| `@carlos3g/eslint-config/vitest`   | Vitest add-on for test files                                     |
+| `@carlos3g/eslint-config/prettier` | Prettier integration (always last when composing manually)       |
 
 `base` is the foundation: `eslint:recommended` + typescript-eslint
 `strictTypeChecked`. The `nest`, `react`, `next` and `expo` presets already include
 `base` and Prettier — pick exactly one, never compose `base` + a stack preset
-manually. `jest` and `prettier` are composable add-ons; `prettier` must always
+manually. `jest`, `vitest` and `prettier` are composable add-ons; `prettier` must always
 come **last** so it can disable conflicting stylistic rules.
 
 ## Composing manually

@@ -12,6 +12,7 @@
     "src/prettier.mjs",
     "src/react-core.mjs",
     "src/react.mjs",
-    "src/untyped-files.mjs"
+    "src/untyped-files.mjs",
+    "src/vitest.mjs"
   ]
 }

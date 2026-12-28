@@ -32,14 +32,15 @@ its own independently-versioned npm package.
   **`strictTypeChecked`**. Strong typing is the point; `any` and weak types are
   treated as bugs.
 - **`nest`, `react`, `next`, `expo`** — self-contained stack presets. Each _already
-  includes_ `base` (and `prettier`, plus `jest` for `nest`). A consumer picks
+  includes_ `base` (and `prettier`, plus `jest` for `nest` and
+  `expo`, `vitest` for `react` and `next`). A consumer picks
   exactly one — never tell them to compose `base` + a stack preset manually.
-- **`jest`, `prettier`** — composable add-ons, spread alongside a preset.
+- **`jest`, `vitest`, `prettier`** — composable add-ons, spread alongside a preset.
   `prettier` must always come **last** so it can disable conflicting stylistic
   rules.
 - Composition order is law: `base → stack rules → add-ons → untyped-files → prettier`.
 - `react-core.mjs` and `untyped-files.mjs` are **internal** building blocks, not
-  public subpaths. `react-core` holds the React and TanStack Query rules shared by
+  public subpaths. `react-core` holds the React, TanStack Query and Testing Library rules shared by
   `react`, `next` and `expo`. `untyped-files` lints JS files and root
   `*.config.ts` without type information; each preset re-applies it after its own rules, because a later
   block that re-enables a type-aware rule crashes on those files.
@@ -129,7 +130,11 @@ messages and no disable comments.
 - `examples/nest-api` — the NestJS patterns, plus unit and e2e specs (jest
   layer, real `jest`/`supertest` types). `yarn test` runs them.
 - `examples/react-app` — the frontend patterns with real React and TanStack
-  Query types (`react` preset, `vite-react.json`).
+  Query types (`react` preset, `vite-react.json`), tested with Vitest.
+- `examples/expo-app` — the same patterns on Expo Router and React Native
+  (`expo` preset, `react-native.json`), tested with `jest-expo`. Expo pins an
+  exact React version; keep `react-app` on the same one, or two copies of React
+  get installed and hooks break in the tests.
 
 Keep examples green; when a preset change legitimately requires example code
 to change, change both in the same commit. If an example needs a disable
@@ -172,7 +177,8 @@ Driven by **release-please** + **Conventional Commits**, in manifest
 - Each npm package ships only what its `package.json#files` lists (e.g.
   eslint-config ships `src/`, `LICENSE`, `README.md`). `test/`, `AGENTS.md` and
   `CLAUDE.md` are dev-only and never published.
-- `nest` bundles the `jest` preset; `expo` bundles `testing-library` but **not**
-  `jest`.
+- `nest` and `expo` bundle the `jest` preset, `react` and `next` bundle `vitest`.
+- `@vitest/eslint-plugin` stays below 1.6.28: from there on it requires Node 22
+  and TypeScript 6, above our floors.
 - Node: `.nvmrc` is `lts/krypton` (24); packages support Node ≥ 20; CI tests on
   20, 22 and 24; the publish job runs on 24.

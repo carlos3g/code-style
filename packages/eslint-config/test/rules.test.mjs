@@ -243,6 +243,36 @@ export const Greeting = ({ name }: { name: string }) => {
         wants: ['@tanstack/query/exhaustive-deps'],
       },
       {
+        file: 'src/home.test.tsx',
+        why: 'component tests get the testing-library rules',
+        code: "import { render } from '@testing-library/react';\n\nexport const check = () => {\n  const { getByText } = render(<div />);\n  getByText('Home');\n};\n",
+        wants: ['testing-library/prefer-screen-queries'],
+      },
+      {
+        file: 'src/focused.test.ts',
+        code: "import { expect, it } from 'vitest';\n\nit.only('focused', () => {\n  expect(1).toBe(1);\n});\n",
+        wants: ['vitest/no-focused-tests'],
+      },
+      {
+        file: 'src/unbound.test.ts',
+        why: 'in tests, vitest/unbound-method replaces the core rule and allows `expect(obj.method)`',
+        code: 'class Service {\n  public run(): number {\n    return 1;\n  }\n}\nconst service = new Service();\nexport const detached = service.run;\n',
+        wants: ['vitest/unbound-method'],
+        unwanted: ['@typescript-eslint/unbound-method'],
+      },
+      {
+        file: 'src/mock.test.ts',
+        why: 'a test double of a contract is a structural object literal',
+        code: 'abstract class RepoContract {\n  public abstract find(): number;\n}\nclass UseCase {\n  public constructor(public readonly repo: RepoContract) {}\n}\nexport const subject = new UseCase({ find: () => 1 });\n',
+        unwanted: ['@typescript-eslint/no-unsafe-class-instance-assignment'],
+      },
+      {
+        file: 'src/not-a-test.ts',
+        why: 'vitest rules stay inside test files',
+        code: "import { it } from 'vitest';\n\nit.only('focused', () => {});\n",
+        unwanted: ['vitest/no-focused-tests'],
+      },
+      {
         file: 'legacy.jsx',
         code: 'export const Legacy = () => <div />;\n',
         wants: ['react/jsx-filename-extension'],
@@ -258,6 +288,17 @@ export const Greeting = ({ name }: { name: string }) => {
         why: 'every React stack gets the TanStack Query rules',
         code: "import { useQuery } from '@tanstack/react-query';\n\ndeclare function fetchTodo(id: number): Promise<string>;\n\nexport const useTodo = (id: number) => useQuery({ queryKey: ['todo'], queryFn: () => fetchTodo(id) });\n",
         wants: ['@tanstack/query/exhaustive-deps'],
+      },
+      {
+        file: 'src/home.test.tsx',
+        why: 'component tests get the testing-library rules',
+        code: "import { render } from '@testing-library/react';\n\nexport const check = () => {\n  const { getByText } = render(<div />);\n  getByText('Home');\n};\n",
+        wants: ['testing-library/prefer-screen-queries'],
+      },
+      {
+        file: 'src/focused.test.ts',
+        code: "import { expect, it } from 'vitest';\n\nit.only('focused', () => {\n  expect(1).toBe(1);\n});\n",
+        wants: ['vitest/no-focused-tests'],
       },
       {
         file: 'avatar.tsx',
@@ -309,6 +350,12 @@ export const Greeting = ({ name }: { name: string }) => {
         file: 'use-todo.ts',
         code: "import { useQuery } from '@tanstack/react-query';\n\ndeclare function fetchTodo(id: number): Promise<string>;\n\nexport const useTodo = (id: number) => useQuery({ queryKey: ['todo'], queryFn: () => fetchTodo(id) });\n",
         wants: ['@tanstack/query/exhaustive-deps'],
+      },
+      {
+        file: 'src/focused.test.ts',
+        why: 'Expo tests run on Jest',
+        code: "it.only('focused', () => {});\n",
+        wants: ['jest/no-focused-tests'],
       },
       {
         file: 'src/__tests__/home.test.tsx',
