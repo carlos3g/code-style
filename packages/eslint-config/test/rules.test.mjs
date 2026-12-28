@@ -121,6 +121,18 @@ const suites = {
         unwanted: ['@typescript-eslint/naming-convention'],
       },
       {
+        file: 'prisma-compound-key.ts',
+        why: 'Prisma derives compound keys from the field names',
+        code: 'export const where = { quoteId_userId: { quoteId: 1, userId: 2 } };\n',
+        unwanted: ['@typescript-eslint/naming-convention'],
+      },
+      {
+        file: 'snake-case-key.ts',
+        why: 'plain snake_case keys are still ours to name',
+        code: 'export const where = { user_id: 1 };\n',
+        wants: ['@typescript-eslint/naming-convention'],
+      },
+      {
         file: 'casing.ts',
         why: 'camelCase, PascalCase, UPPER_CASE and leading underscores are all allowed',
         code: 'export const MAX_RETRIES = 3;\nexport const retryPolicy = 1;\nexport class RetryPolicy {}\nexport const __internal = 2;\n',
@@ -272,6 +284,12 @@ export const Greeting = ({ name }: { name: string }) => {
       {
         file: 'src/app/index.tsx',
         why: 'Expo Router screens are default-exported functions',
+        code: 'export default function Home() {\n  return <div />;\n}\n',
+        unwanted: ['react/function-component-definition'],
+      },
+      {
+        file: 'app/index.tsx',
+        why: 'Expo Router also accepts a root app/ directory',
         code: 'export default function Home() {\n  return <div />;\n}\n',
         unwanted: ['react/function-component-definition'],
       },

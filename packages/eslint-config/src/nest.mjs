@@ -34,6 +34,14 @@ export default defineConfig(
           modifiers: ['requiresQuotes'],
           format: null,
         },
+        {
+          // Prisma derives compound keys from the field names:
+          // `where: { quoteId_userId: { … } }`. Requiring an uppercase letter
+          // keeps plain snake_case (`user_id`) an error.
+          selector: 'objectLiteralProperty',
+          filter: { regex: '^(?=.*[A-Z])[a-z][a-zA-Z0-9]*(_[a-z][a-zA-Z0-9]*)+$', match: true },
+          format: null,
+        },
       ],
     },
   },

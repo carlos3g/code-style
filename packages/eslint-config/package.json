@@ -39,7 +39,7 @@
     "README.md"
   ],
   "scripts": {
-    "check": "node --check src/*.mjs",
+    "check": "ls src/*.mjs | xargs -n 1 node --check",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {

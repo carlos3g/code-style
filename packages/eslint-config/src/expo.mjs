@@ -11,7 +11,7 @@ import prettierPreset from './prettier.mjs';
  * Expo / React Native preset. Self-contained — base + react + hooks +
  * tanstack-query + testing-library + Prettier.
  *
- * Files under `src/app/**\/*.tsx` are exempt from `function-component-definition`
+ * Files under `app/` or `src/app/` are exempt from `function-component-definition`
  * because Expo Router enforces default exports for screens.
  */
 export default defineConfig(
@@ -20,7 +20,7 @@ export default defineConfig(
   reactCore,
   tanstackQuery.configs['flat/recommended'],
   {
-    files: ['src/app/**/*.tsx'],
+    files: ['{src/,}app/**/*.tsx'],
     rules: { 'react/function-component-definition': 'off' },
   },
   {

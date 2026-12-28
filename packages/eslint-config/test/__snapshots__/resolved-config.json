@@ -903,7 +903,11 @@
         "prefer-spread"
       ]
     },
-    "app/page.tsx": "same as baseline",
+    "app/page.tsx": {
+      "rulesRemoved": [
+        "react/function-component-definition"
+      ]
+    },
     "dist/index.js": "ignored",
     "eslint.config.mjs": "ignored",
     "pages/index.tsx": "same as baseline",
@@ -2017,6 +2021,14 @@
               "objectLiteralProperty",
               "typeProperty"
             ]
+          },
+          {
+            "filter": {
+              "match": true,
+              "regex": "^(?=.*[A-Z])[a-z][a-zA-Z0-9]*(_[a-z][a-zA-Z0-9]*)+$"
+            },
+            "format": null,
+            "selector": "objectLiteralProperty"
           }
         ],
         "@typescript-eslint/no-array-constructor": "error",
