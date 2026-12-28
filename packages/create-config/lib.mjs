@@ -76,17 +76,22 @@ export const STACKS = {
   },
 };
 
+/**
+ * What the printed command installs. ESLint and TypeScript carry a range: their
+ * latest majors are ahead of the peer ranges of `@carlos3g/eslint-config` and
+ * `@carlos3g/tsconfig`, and an unpinned install breaks lint on arrival.
+ */
 export const DEV_DEPENDENCIES = [
   '@carlos3g/eslint-config',
   '@carlos3g/tsconfig',
   '@carlos3g/prettier-config',
   '@carlos3g/commitlint-config',
   '@commitlint/cli',
-  'eslint',
+  'eslint@^9.22.0',
   'husky',
   'lint-staged',
   'prettier',
-  'typescript',
+  'typescript@~6.0.0',
 ];
 
 const EDITORCONFIG = `root = true
@@ -143,16 +148,38 @@ export function readStackArg(/** @type {string[]} */ args) {
   return undefined;
 }
 
-/** Detect the package manager from npm's user-agent so the printed command fits. */
-export function detectAddCommand(/** @type {Record<string, string | undefined>} */ env) {
+/**
+ * `installScript` is the lifecycle script the package manager runs for the
+ * project itself on a plain install: Yarn 2+ never runs `prepare` there.
+ *
+ * @typedef {{ add: string, exec: string, installScript: 'prepare' | 'postinstall', lockfile: string }} PackageManager
+ */
+
+/** @type {Record<'npm' | 'yarn' | 'pnpm', PackageManager>} */
+export const PACKAGE_MANAGERS = {
+  npm: { add: 'npm install -D', exec: 'npx', installScript: 'prepare', lockfile: 'package-lock.json' },
+  yarn: { add: 'yarn add -D', exec: 'yarn', installScript: 'postinstall', lockfile: 'yarn.lock' },
+  pnpm: { add: 'pnpm add -D', exec: 'pnpm exec', installScript: 'prepare', lockfile: 'pnpm-lock.yaml' },
+};
+
+/**
+ * Which package manager the project uses. The project's own markers — the
+ * `packageManager` field, then a lockfile — win over the user agent, because
+ * `npm create` reports npm even inside a Yarn project.
+ *
+ * @param {Pick<Io, 'cwd' | 'env'>} io
+ */
+export function detectPackageManager({ cwd, env }) {
+  /** @type {{ packageManager?: string }} */
+  const { packageManager = '' } = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8'));
   const agent = env.npm_config_user_agent ?? '';
-  if (agent.startsWith('yarn')) {
-    return 'yarn add -D';
-  }
-  if (agent.startsWith('pnpm')) {
-    return 'pnpm add -D';
-  }
-  return 'npm install -D';
+  const managers = Object.entries(PACKAGE_MANAGERS);
+  const [, manager] =
+    managers.find(([name]) => packageManager.startsWith(`${name}@`)) ??
+    managers.find(([, { lockfile }]) => existsSync(join(cwd, lockfile))) ??
+    managers.find(([name]) => agent.startsWith(`${name}/`)) ??
+    managers[0];
+  return manager;
 }
 
 /**
@@ -193,8 +220,14 @@ export function writeFile(/** @type {string} */ path, /** @type {string} */ cont
   return true;
 }
 
-/** Add the prettier key and lint/format/typecheck/prepare scripts without clobbering existing ones. */
-export function patchPackageJson(/** @type {string} */ pkgPath) {
+/**
+ * Add the prettier key, the lint/format/typecheck scripts and the install
+ * script that enables husky, without clobbering existing ones.
+ *
+ * @param {string} pkgPath
+ * @param {PackageManager['installScript']} installScript
+ */
+export function patchPackageJson(pkgPath, installScript) {
   /** @type {{ scripts?: Record<string, string>, prettier?: unknown }} */
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
   let changed = false;
@@ -209,7 +242,7 @@ export function patchPackageJson(/** @type {string} */ pkgPath) {
     lint: 'eslint .',
     format: 'prettier --write .',
     typecheck: 'tsc --noEmit',
-    prepare: 'husky',
+    [installScript]: 'husky',
   })) {
     if (scripts[name] === undefined) {
       scripts[name] = command;
@@ -221,7 +254,7 @@ export function patchPackageJson(/** @type {string} */ pkgPath) {
   if (changed) {
     writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
   }
-  return changed;
+  return { changed, enablesHooks: scripts[installScript].includes('husky') };
 }
 
 export const HELP = `create-config — scaffold a project onto carlos3g's code style.
@@ -281,10 +314,20 @@ export async function run(args, io) {
     }
   }
 
-  print(patchPackageJson(pkgPath) ? '  patch  package.json' : '  skip   package.json (already configured)');
+  const { add, exec, installScript } = detectPackageManager(io);
+  const { changed, enablesHooks } = patchPackageJson(pkgPath, installScript);
+  print(changed ? '  patch  package.json' : '  skip   package.json (already configured)');
 
+  // Quoted: `^` and `~` are special characters in some shells.
+  const packages = DEV_DEPENDENCIES.map((spec) => (/[~^]/.test(spec) ? `"${spec}"` : spec)).join(' ');
   print(`\n✓ Done. Next steps:\n`);
   print(`  1. Install the dev dependencies:\n`);
-  print(`     ${detectAddCommand(io.env)} ${DEV_DEPENDENCIES.join(' ')}\n`);
-  print(`  2. Install runs the "prepare" script, which enables the husky git hooks.\n`);
+  print(`     ${add} ${packages}\n`);
+  print(`  2. Enable the git hooks:\n`);
+  print(`     ${exec} husky\n`);
+  print(
+    enablesHooks
+      ? `     Fresh clones get them on install, through the "${installScript}" script.\n`
+      : `     Your "${installScript}" script was kept — add "husky" to it so fresh clones get the hooks too.\n`
+  );
 }

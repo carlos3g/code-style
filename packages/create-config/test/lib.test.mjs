@@ -4,13 +4,15 @@ import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PassThrough } from 'node:stream';
 import { describe, it } from 'node:test';
-import { repoRoot } from '../../../test-utils/index.mjs';
+import semver from 'semver';
+import { repoRoot, writeFiles } from '../../../test-utils/index.mjs';
 import {
   DEV_DEPENDENCIES,
   HELP,
+  PACKAGE_MANAGERS,
   STACKS,
   configFiles,
-  detectAddCommand,
+  detectPackageManager,
   patchPackageJson,
   promptStack,
   readStackArg,
@@ -57,17 +59,29 @@ describe('readStackArg', () => {
   }
 });
 
-describe('detectAddCommand', () => {
-  const cases = /** @type {[string | undefined, string][]} */ ([
-    ['yarn/4.7.0 npm/? node/v22.0.0', 'yarn add -D'],
-    ['pnpm/9.0.0 npm/? node/v22.0.0', 'pnpm add -D'],
-    ['npm/11.0.0 node/v22.0.0', 'npm install -D'],
-    ['bun/1.1.0', 'npm install -D'],
-    [undefined, 'npm install -D'],
+describe('detectPackageManager', () => {
+  const { npm, yarn, pnpm } = PACKAGE_MANAGERS;
+  const npmAgent = 'npm/11.0.0 node/v22.0.0';
+  const cases = /** @type {[string, Record<string, string>, string | undefined, typeof npm][]} */ ([
+    ['yarn user agent', {}, 'yarn/4.7.0 npm/? node/v22.0.0', yarn],
+    ['pnpm user agent', {}, 'pnpm/9.0.0 npm/? node/v22.0.0', pnpm],
+    ['npm user agent', {}, npmAgent, npm],
+    ['unknown user agent', {}, 'bun/1.1.0', npm],
+    ['no user agent', {}, undefined, npm],
+    ['yarn.lock, run through `npm create`', { 'yarn.lock': '' }, npmAgent, yarn],
+    [
+      'packageManager field over a lockfile',
+      { 'package-lock.json': '', 'package.json': '{ "packageManager": "yarn@4.19.0" }' },
+      npmAgent,
+      yarn,
+    ],
   ]);
-  for (const [agent, expected] of cases) {
-    it(`${String(agent)} → ${expected}`, () => {
-      assert.equal(detectAddCommand({ npm_config_user_agent: agent }), expected);
+  for (const [label, files, agent, expected] of cases) {
+    it(label, (t) => {
+      const project = fixtureProject();
+      t.after(project.cleanup);
+      writeFiles(project.dir, files);
+      assert.equal(detectPackageManager({ cwd: project.dir, env: { npm_config_user_agent: agent } }), expected);
     });
   }
 });
@@ -158,6 +172,29 @@ describe('run', () => {
   });
 });
 
+describe('git hooks', () => {
+  it('wires husky to postinstall on Yarn, which never runs prepare', async (t) => {
+    const project = fixtureProject();
+    t.after(project.cleanup);
+    writeFileSync(project.path('yarn.lock'), '');
+    const { io, printed } = fakeIo(project.dir);
+    await run(['node'], io);
+    const { scripts } = JSON.parse(readFileSync(project.path('package.json'), 'utf8'));
+    assert.equal(scripts.postinstall, 'husky');
+    assert.equal(scripts.prepare, undefined);
+    assert.match(printed(), /yarn husky/);
+  });
+
+  it('says so when an existing install script leaves the hooks out', async (t) => {
+    const project = fixtureProject();
+    t.after(project.cleanup);
+    writeFileSync(project.path('package.json'), '{ "scripts": { "prepare": "prisma generate" } }');
+    const { io, printed } = fakeIo(project.dir);
+    await run(['node'], io);
+    assert.match(printed(), /Your "prepare" script was kept — add "husky" to it/);
+  });
+});
+
 describe('patchPackageJson', () => {
   it('adds what is missing and keeps what the project already has', (t) => {
     const project = fixtureProject({ withPackageJson: false });
@@ -165,7 +202,7 @@ describe('patchPackageJson', () => {
     const original = { name: 'app', private: true, prettier: './custom.mjs', scripts: { lint: 'eslint src' } };
     writeFileSync(project.path('package.json'), JSON.stringify(original));
 
-    assert.equal(patchPackageJson(project.path('package.json')), true);
+    assert.deepEqual(patchPackageJson(project.path('package.json'), 'prepare'), { changed: true, enablesHooks: true });
     const pkg = JSON.parse(readFileSync(project.path('package.json'), 'utf8'));
     assert.equal(pkg.name, 'app');
     assert.equal(pkg.private, true);
@@ -188,7 +225,7 @@ describe('patchPackageJson', () => {
       4
     );
     writeFileSync(project.path('package.json'), content);
-    assert.equal(patchPackageJson(project.path('package.json')), false);
+    assert.equal(patchPackageJson(project.path('package.json'), 'prepare').changed, false);
     assert.equal(readFileSync(project.path('package.json'), 'utf8'), content);
   });
 });
@@ -230,9 +267,22 @@ describe('consistency with the packages it scaffolds onto', () => {
       }
     }
     assert.deepEqual(
-      [...referenced].filter((name) => !DEV_DEPENDENCIES.includes(name)),
+      [...referenced].filter((name) => !DEV_DEPENDENCIES.some((spec) => spec === name || spec.startsWith(`${name}@`))),
       []
     );
+  });
+
+  it('the printed install command stays inside the peer ranges of our packages', () => {
+    for (const name of ['eslint-config', 'prettier-config', 'tsconfig', 'commitlint-config']) {
+      const manifest = JSON.parse(readFileSync(join(repoRoot, 'packages', name, 'package.json'), 'utf8'));
+      for (const [peer, range] of Object.entries(manifest.peerDependencies ?? {})) {
+        const spec = DEV_DEPENDENCIES.find((entry) => entry === peer || entry.startsWith(`${peer}@`));
+        // Prettier is unpinned: its latest major is the one our range allows.
+        if (peer === 'prettier') continue;
+        const installed = spec?.slice(peer.length + 1) || '*';
+        assert.ok(semver.subset(installed, range), `${peer}@${installed} is outside ${name}'s peer range ${range}`);
+      }
+    }
   });
 
   it('the help and the README list every stack', () => {

@@ -576,6 +576,8 @@ __metadata:
 "@carlos3g/create-config@workspace:packages/create-config":
   version: 0.0.0-use.local
   resolution: "@carlos3g/create-config@workspace:packages/create-config"
+  dependencies:
+    semver: "npm:^7.8.0"
   bin:
     create-config: ./index.mjs
   languageName: unknown
@@ -6040,7 +6042,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"semver@npm:^7.3.5, semver@npm:^7.5.3, semver@npm:^7.5.4, semver@npm:^7.6.0, semver@npm:^7.7.2, semver@npm:^7.7.3":
+"semver@npm:^7.3.5, semver@npm:^7.5.3, semver@npm:^7.5.4, semver@npm:^7.6.0, semver@npm:^7.7.2, semver@npm:^7.7.3, semver@npm:^7.8.0":
   version: 7.8.6
   resolution: "semver@npm:7.8.6"
   bin:

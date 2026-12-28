@@ -33,9 +33,14 @@ npm create @carlos3g/config -- --stack nest
   (lint + typecheck + `test` / `test:e2e` when those scripts exist).
 - The `tsconfig.json` carries the stack's path aliases (`@app/*` + `@test/*` for
   NestJS, `@/*` for frontends) and, for Expo and Next, their generated types.
-- Adds the `prettier` key and `lint` / `format` / `typecheck` / `prepare` scripts
-  to `package.json` — without clobbering anything already there.
-- Prints the exact dev-dependency install command for your package manager.
+- Adds the `prettier` key and `lint` / `format` / `typecheck` scripts to
+  `package.json`, plus the install script that enables husky: `postinstall` on
+  Yarn (which never runs `prepare`), `prepare` elsewhere. Nothing already there is
+  clobbered.
+- Prints the dev-dependency install command for your package manager, with ESLint
+  and TypeScript pinned to the majors the `@carlos3g/*` packages support, and the
+  command that enables the git hooks. The package manager comes from the
+  `packageManager` field, then the lockfile, then the command you ran.
 
 Existing files are kept untouched unless you pass `--force`.
 
