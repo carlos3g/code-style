@@ -30,7 +30,7 @@ Each preset is a flat-config array.
 | `@carlos3g/eslint-config/base`     | Any TypeScript project — TS rules + sensible defaults      |
 | `@carlos3g/eslint-config/nest`     | NestJS APIs — base + jest layer + Prettier                 |
 | `@carlos3g/eslint-config/expo`     | Expo / React Native — base + react + tanstack-query + RTL  |
-| `@carlos3g/eslint-config/react`    | React (web) — base + react + react-hooks + Prettier        |
+| `@carlos3g/eslint-config/react`    | React (web) — base + react + tanstack-query + Prettier     |
 | `@carlos3g/eslint-config/next`     | Next.js — react preset + Next `core-web-vitals` rules      |
 | `@carlos3g/eslint-config/jest`     | Jest add-on for spec/e2e files                             |
 | `@carlos3g/eslint-config/prettier` | Prettier integration (always last when composing manually) |

@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'eslint/config';
-import tanstackQuery from '@tanstack/eslint-plugin-query';
 import testingLibrary from 'eslint-plugin-testing-library';
 import base from './base.mjs';
 import reactCore from './react-core.mjs';
@@ -18,7 +17,6 @@ export default defineConfig(
   { ignores: ['node_modules/**', 'ios/**', 'android/**', '.expo/**', 'dist/**', 'eslint.config.mjs', '*.config.js'] },
   base,
   reactCore,
-  tanstackQuery.configs['flat/recommended'],
   {
     files: ['{src/,}app/**/*.tsx'],
     rules: { 'react/function-component-definition': 'off' },

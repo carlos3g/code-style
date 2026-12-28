@@ -7,8 +7,8 @@ import untypedFiles from './untyped-files.mjs';
 import prettierPreset from './prettier.mjs';
 
 /**
- * Next.js preset. Self-contained — base + react + react-hooks + the Next.js
- * `core-web-vitals` rules + Prettier.
+ * Next.js preset. Self-contained — base + react + react-hooks + tanstack-query +
+ * the Next.js `core-web-vitals` rules + Prettier.
  *
  * Next's App Router requires default exports for `page`/`layout`/… files, which
  * `function-component-definition` would otherwise push towards arrow functions.

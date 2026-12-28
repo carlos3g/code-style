@@ -237,6 +237,12 @@ export const Greeting = ({ name }: { name: string }) => {
         wants: ['react-hooks/rules-of-hooks'],
       },
       {
+        file: 'use-todo.ts',
+        why: 'every React stack gets the TanStack Query rules',
+        code: "import { useQuery } from '@tanstack/react-query';\n\ndeclare function fetchTodo(id: number): Promise<string>;\n\nexport const useTodo = (id: number) => useQuery({ queryKey: ['todo'], queryFn: () => fetchTodo(id) });\n",
+        wants: ['@tanstack/query/exhaustive-deps'],
+      },
+      {
         file: 'legacy.jsx',
         code: 'export const Legacy = () => <div />;\n',
         wants: ['react/jsx-filename-extension'],
@@ -247,6 +253,12 @@ export const Greeting = ({ name }: { name: string }) => {
     reactTypes: true,
     cases: [
       CLEAN_TS,
+      {
+        file: 'use-todo.ts',
+        why: 'every React stack gets the TanStack Query rules',
+        code: "import { useQuery } from '@tanstack/react-query';\n\ndeclare function fetchTodo(id: number): Promise<string>;\n\nexport const useTodo = (id: number) => useQuery({ queryKey: ['todo'], queryFn: () => fetchTodo(id) });\n",
+        wants: ['@tanstack/query/exhaustive-deps'],
+      },
       {
         file: 'avatar.tsx',
         code: 'export const Avatar = () => <img src="/me.png" alt="me" />;\n',
