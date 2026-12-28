@@ -47,7 +47,7 @@ versioned together in this monorepo.
 - **Package manager:** Yarn 4 (Berry) with `nodeLinker: node-modules`
 - **Monorepo:** [Turborepo](https://turbo.build/) + workspaces (`apps/*`, `packages/*`)
 - **Backend:** [NestJS](https://nestjs.com/) + [Prisma](https://www.prisma.io/) + PostgreSQL
-- **Mobile:** [Expo](https://expo.dev/) + React Native + [NativeWind](https://www.nativewind.dev/)
+- **Mobile:** [Expo](https://expo.dev/) + React Native + [Uniwind](https://uniwind.dev/)
 - **Server state:** [TanStack Query](https://tanstack.com/query)
 - **Client state:** [Zustand](https://zustand-demo.pmnd.rs/)
 - **Local persistence (mobile):** [react-native-mmkv](https://github.com/mrousavy/react-native-mmkv)
