@@ -32,6 +32,8 @@ jobs:
           yarn install
         env:
           YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
+          # Yarn's age gate would hide the newest releases this job exists to test.
+          YARN_NPM_MINIMAL_AGE_GATE: '0'
 
       - name: Test
         run: yarn check && yarn lint && yarn test
