@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/carlos3g/code-style/compare/eslint-config-v0.3.1...eslint-config-v0.4.0) (2026-12-29)
+
+
+### Features
+
+* **eslint-config:** lint frontend tests in the react, next and expo presets ([962a670](https://github.com/carlos3g/code-style/commit/962a67066764bcee0c6960cf91d75d763fdbe37e))
+* **eslint-config:** lint tanstack query in the react and next presets ([f448c0c](https://github.com/carlos3g/code-style/commit/f448c0ce6cbae5e503d8a89f6c024e120dba1785))
+
+
+### Bug Fixes
+
+* **eslint-config:** accept prisma compound keys and expo's root app directory ([75f4286](https://github.com/carlos3g/code-style/commit/75f4286eaa1ef92586b96c7b2355dbaf0a9d40db))
+
 ## [0.3.1](https://github.com/carlos3g/code-style/compare/eslint-config-v0.3.0...eslint-config-v0.3.1) (2026-11-30)
 
 
