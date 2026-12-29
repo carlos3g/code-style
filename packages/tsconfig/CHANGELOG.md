@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/carlos3g/code-style/compare/tsconfig-v0.3.0...tsconfig-v0.4.0) (2026-12-29)
+
+
+### Features
+
+* **tsconfig:** enable noUncheckedIndexedAccess ([8071665](https://github.com/carlos3g/code-style/commit/807166595ccac5f813309cc6e366dc7b02113423))
+
 ## [0.3.0](https://github.com/carlos3g/code-style/compare/tsconfig-v0.2.0...tsconfig-v0.3.0) (2026-11-30)
 
 
